@@ -172,10 +172,13 @@
   overflow: hidden;
   pointer-events: none;
 
+  display: grid;
+  place-items: center;
+
   canvas {
     display: block;
-    width: 100%;
-    height: 100%;
+    width: 100% !important;
+    height: 100% !important;
     outline: none;
   }
 }
@@ -184,84 +187,84 @@
    LOADER
 ========================================================= */
 
-.noa-loader {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
+// .noa-loader {
+//   position: absolute;
+//   inset: 0;
+//   z-index: 5;
 
-  display: grid;
-  place-items: center;
+//   display: grid;
+//   place-items: center;
 
-  pointer-events: none;
+//   pointer-events: none;
 
-  opacity: 1;
-  visibility: visible;
+//   opacity: 1;
+//   visibility: visible;
 
-  transition:
-    opacity 0.5s ease,
-    visibility 0s linear 0s;
-}
+//   transition:
+//     opacity 0.5s ease,
+//     visibility 0s linear 0s;
+// }
 
-.loader-ring {
-  position: absolute;
-  top: 50%;
-  left: 50%;
+// .loader-ring {
+//   position: absolute;
+//   top: 50%;
+//   left: 50%;
 
-  width: 220px;
-  height: 220px;
+//   width: 220px;
+//   height: 220px;
 
-  overflow: visible;
-  transform: translate(-50%, -50%);
+//   overflow: visible;
+//   transform: translate(-50%, -50%);
 
-  circle {
-    fill: color-mix(in srgb, var(--color-paper) 18%, transparent);
+//   circle {
+//     fill: color-mix(in srgb, var(--color-paper) 18%, transparent);
 
-    transition:
-      fill 0.25s ease,
-      r 0.25s ease;
+//     transition:
+//       fill 0.25s ease,
+//       r 0.25s ease;
 
-    &[data-on] {
-      fill: var(--color-paper);
-    }
-  }
-}
+//     &[data-on] {
+//       fill: var(--color-paper);
+//     }
+//   }
+// }
 
-.loader-counter {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 1;
+// .loader-counter {
+//   position: absolute;
+//   top: 50%;
+//   left: 50%;
+//   z-index: 1;
 
-  transform: translate(-50%, -60%);
+//   transform: translate(-50%, -60%);
 
-  color: var(--color-paper);
+//   color: var(--color-paper);
 
-  font-family: var(--font-mono);
-  font-size: 34px;
-  font-weight: 400;
-  letter-spacing: 0.02em;
+//   font-family: var(--font-mono);
+//   font-size: 34px;
+//   font-weight: 400;
+//   letter-spacing: 0.02em;
 
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
+//   font-variant-numeric: tabular-nums;
+//   white-space: nowrap;
+// }
 
-.loader-label {
-  position: absolute;
-  top: 50%;
-  left: 50%;
+// .loader-label {
+//   position: absolute;
+//   top: 50%;
+//   left: 50%;
 
-  transform: translate(-50%, 26px);
+//   transform: translate(-50%, 26px);
 
-  color: var(--color-paper);
+//   color: var(--color-paper);
 
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.12em;
+//   font-family: var(--font-mono);
+//   font-size: 11px;
+//   font-weight: 400;
+//   letter-spacing: 0.12em;
 
-  opacity: 0.5;
-  white-space: nowrap;
-}
+//   opacity: 0.5;
+//   white-space: nowrap;
+// }
 
 /* =========================================================
    BRAND LOGO

@@ -69,6 +69,10 @@ export class AboutUs implements AfterViewInit, OnDestroy {
   private bustGeometry?: ThreeTypes.BufferGeometry;
   private bustMaterial?: ThreeTypes.ShaderMaterial;
 
+  // Actual particle model bounds
+  private bustCenter?: ThreeTypes.Vector3;
+  private bustRadius = 0;
+
   private lightGeometry?: ThreeTypes.BufferGeometry;
   private lightMaterial?: ThreeTypes.ShaderMaterial;
   private lightSprite?: ThreeTypes.Points;
@@ -149,34 +153,66 @@ export class AboutUs implements AfterViewInit, OnDestroy {
 
     const width = Math.max(1, this.stage.nativeElement.clientWidth);
     const height = Math.max(1, this.stage.nativeElement.clientHeight);
+
     const aspect = width / height;
 
-    const tan = Math.tan(this.THREE.MathUtils.degToRad(15));
-    const distance = Math.max(2.35 / tan, 1.7 / (tan * aspect));
+    const camera = this.camera;
 
-    this.camera.aspect = aspect;
-    this.camera.position.set(0, -0.15, distance);
-    this.camera.lookAt(0, -0.15, 0);
-    this.camera.updateProjectionMatrix();
+    camera.aspect = aspect;
+
+    const center = this.bustCenter ?? new this.THREE.Vector3(0, -0.15, 0);
+
+    const tanVertical = Math.tan(this.THREE.MathUtils.degToRad(camera.fov * 0.5));
+
+    const tanHorizontal = tanVertical * aspect;
+
+    let distance: number;
+
+    if (this.bustRadius > 0) {
+      // Fit the complete particle model inside the camera frustum.
+      const halfFovVertical = Math.atan(tanVertical);
+      const halfFovHorizontal = Math.atan(tanHorizontal);
+
+      const limitingHalfFov = Math.min(halfFovVertical, halfFovHorizontal);
+
+      // Extra space prevents clipping during particle movement.
+      const safetyMargin = 1.2;
+
+      distance = (this.bustRadius / Math.sin(limitingHalfFov)) * safetyMargin;
+    } else {
+      // Initial camera position before the model finishes loading.
+      distance = Math.max(2.35 / tanVertical, 1.7 / (tanVertical * aspect));
+    }
+
+    camera.position.set(center.x, center.y, center.z + distance);
+
+    camera.lookAt(center);
+
+    camera.near = Math.max(0.01, distance - this.bustRadius * 2);
+    camera.far = Math.max(100, distance + this.bustRadius * 3);
+
+    camera.updateProjectionMatrix();
 
     this.renderer.setSize(width, height, false);
 
-    if (this.bustMaterial) {
-      const dpr = this.renderer.getPixelRatio();
-      const worldPerPixel = (2 * distance * tan) / height;
+    const dpr = this.renderer.getPixelRatio();
 
+    const worldPerPixel = (2 * distance * tanVertical) / height;
+
+    if (this.bustMaterial) {
       this.bustMaterial.uniforms['uSize'].value = 26 * dpr;
+
       this.bustMaterial.uniforms['uRingRadius'].value = 92 * worldPerPixel;
 
-      this.bustMaterial.uniforms['uRingCenter'].value.set(0, -0.15, 0);
+      this.bustMaterial.uniforms['uRingCenter'].value.copy(center);
     }
 
     if (this.lightMaterial) {
-      this.lightMaterial.uniforms['uSize'].value = 240 * this.renderer.getPixelRatio();
+      this.lightMaterial.uniforms['uSize'].value = 240 * dpr;
     }
 
     if (this.dustMaterial) {
-      this.dustMaterial.uniforms['uSize'].value = 22 * this.renderer.getPixelRatio();
+      this.dustMaterial.uniforms['uSize'].value = 22 * dpr;
     }
   };
 
@@ -373,11 +409,11 @@ export class AboutUs implements AfterViewInit, OnDestroy {
 
       this.createBust(dots);
 
-      this.setProgress(1);
+      // this.setProgress(1);
 
-      if (!this.reducedMotion) {
-        await this.delay(380);
-      }
+      // if (!this.reducedMotion) {
+      //   await this.delay(380);
+      // }
 
       if (this.destroyed) return;
 
@@ -807,7 +843,13 @@ export class AboutUs implements AfterViewInit, OnDestroy {
 
     geometry.setAttribute('aShade', new this.THREE.BufferAttribute(shades, 2));
 
-    this.bustGeometry = geometry;
+    // Calculate the real bounds of all 66,000 particles.
+    geometry.computeBoundingSphere();
+
+    if (geometry.boundingSphere) {
+      this.bustCenter = geometry.boundingSphere.center.clone();
+      this.bustRadius = geometry.boundingSphere.radius;
+    }
 
     const dpr = this.renderer?.getPixelRatio() ?? 1;
 
@@ -817,7 +859,7 @@ export class AboutUs implements AfterViewInit, OnDestroy {
       blending: this.THREE.AdditiveBlending,
       uniforms: {
         uTime: { value: 0 },
-        uAssemble: { value: this.reducedMotion ? 1 : 0 },
+        uAssemble: { value: 1 },
         uSize: { value: 26 * dpr },
         uGlint: { value: -9 },
         uShine: { value: 99 },
@@ -839,6 +881,8 @@ export class AboutUs implements AfterViewInit, OnDestroy {
 
     pointsObject.frustumCulled = false;
     this.scene?.add(pointsObject);
+    // Recalculate camera framing after the actual model is available.
+    this.resize();
   }
 
   private createLightSprite(): void {
@@ -1000,7 +1044,7 @@ export class AboutUs implements AfterViewInit, OnDestroy {
 
     this.elapsed = this.reducedMotion ? 0 : (now - this.startTime) / 1000;
 
-    const assemble = this.reducedMotion ? 1 : Math.min(1, this.elapsed / 2.6);
+    const assemble = 1;
 
     const uniforms = this.bustMaterial.uniforms;
 

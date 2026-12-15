@@ -1,0 +1,50 @@
+<main #pageRoot class="noa-page" [attr.data-phase]="phase" [class.has-error]="phase === 'error'">
+  <!-- WebGL scene -->
+  <div #stage class="noa-stage" aria-hidden="true"></div>
+
+  <!-- Loading ring -->
+  <div
+    class="noa-loader"
+    role="progressbar"
+    aria-label="Loading the dots"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    [attr.aria-valuenow]="phase === 'error' ? null : progress * 100"
+  >
+    <svg class="loader-ring" viewBox="-110 -110 220 220" aria-hidden="true">
+      @for (dot of ringDots; track $index) {
+        <circle
+          [attr.cx]="dot.x"
+          [attr.cy]="dot.y"
+          [attr.r]="$index / 96 < progress ? 2.2 : 1.6"
+          [attr.data-on]="$index / 96 < progress ? '' : null"
+        />
+      }
+    </svg>
+
+    <span class="loader-counter">
+      {{ phase === 'error' ? 'Could not load' : counter }}
+    </span>
+
+    <span class="loader-label">
+      {{ phase === 'error' ? 'Refresh to try again' : '66,000 DOTS' }}
+    </span>
+  </div>
+
+  <!-- Logo -->
+  <a class="noa-logo" href="./" aria-label="Noa home"> Noa. </a>
+
+  <!-- Main title -->
+  <h1 class="noa-name">Noa Ellsworth</h1>
+
+  <!-- Tagline -->
+  <p class="noa-tagline">Grows quiet things with AI</p>
+
+  <!-- Interaction hint -->
+  <p class="noa-hint">Move the light</p>
+
+  <!-- Credit -->
+  <a class="noa-credit" href="https://threejs.org/" target="_blank" rel="noopener noreferrer">
+    How this page was made →
+  </a>
+</main>

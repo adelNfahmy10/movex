@@ -1,0 +1,494 @@
+@font-face {
+  font-family: 'Geist';
+  src: url('https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrcdmg.woff2')
+    format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjg.woff2')
+    format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+
+  --color-night: #0f110d;
+  --color-paper: #f0e5c8;
+  --color-dots: #c9d4b8;
+  --color-tech: #7fa8a3;
+  --color-muted: #7f8a6a;
+  --color-surface: #fff;
+  --color-ink: #111;
+  --color-line: #1111111a;
+
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+}
+
+:host,
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+.noa-page {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+
+  background: var(--color-night);
+  color: var(--color-paper);
+
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    pointer-events: none;
+
+    opacity: 0.05;
+    filter: invert(1);
+
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 0 0 0 -.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+    background-repeat: repeat;
+  }
+
+  &[data-phase='ready'] {
+    cursor: none;
+
+    .noa-loader {
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 0.5s ease 0.15s,
+        visibility 0s linear 0.65s;
+    }
+
+    .noa-logo {
+      opacity: 0.9;
+      transform: translateY(0);
+    }
+
+    .noa-name,
+    .noa-tagline {
+      opacity: 1;
+      transform: translateY(-50%);
+    }
+
+    .noa-hint {
+      opacity: 0.45;
+      transform: translate(-50%, 0);
+    }
+  }
+
+  &[data-phase='error'] {
+    cursor: default;
+
+    .noa-loader {
+      opacity: 1;
+      visibility: visible;
+      transition: none;
+    }
+
+    .loader-counter {
+      width: max-content;
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+
+    .loader-ring {
+      opacity: 0.35;
+    }
+  }
+}
+
+/* =========================================================
+   WEBGL STAGE
+========================================================= */
+
+.noa-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    outline: none;
+  }
+}
+
+/* =========================================================
+   LOADER
+========================================================= */
+
+.noa-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+
+  display: grid;
+  place-items: center;
+
+  pointer-events: none;
+
+  opacity: 1;
+  visibility: visible;
+
+  transition:
+    opacity 0.5s ease,
+    visibility 0s linear 0s;
+}
+
+.loader-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 220px;
+  height: 220px;
+
+  overflow: visible;
+  transform: translate(-50%, -50%);
+
+  circle {
+    fill: color-mix(in srgb, var(--color-paper) 18%, transparent);
+
+    transition:
+      fill 0.25s ease,
+      r 0.25s ease;
+
+    &[data-on] {
+      fill: var(--color-paper);
+    }
+  }
+}
+
+.loader-counter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+
+  transform: translate(-50%, -60%);
+
+  color: var(--color-paper);
+
+  font-family: var(--font-mono);
+  font-size: 34px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.loader-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, 26px);
+
+  color: var(--color-paper);
+
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+
+  opacity: 0.5;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   TYPOGRAPHY
+========================================================= */
+
+.noa-logo,
+.noa-name,
+.noa-tagline,
+.noa-hint {
+  position: absolute;
+  z-index: 6;
+
+  margin: 0;
+  padding: 0;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.noa-logo {
+  top: 20px;
+  left: clamp(20px, 4vw, 64px);
+
+  color: var(--color-paper);
+
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1;
+
+  text-decoration: none;
+
+  pointer-events: auto;
+
+  transform: translateY(5px);
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    outline: none;
+  }
+}
+
+.noa-name,
+.noa-tagline {
+  top: 50%;
+
+  font-family: var(--font-sans);
+  font-size: clamp(17px, 1.6vw, 24px);
+  font-weight: 400;
+
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+
+  white-space: nowrap;
+
+  transform: translateY(calc(10px - 50%));
+}
+
+.noa-name {
+  left: clamp(20px, 4vw, 64px);
+  color: var(--color-paper);
+}
+
+.noa-tagline {
+  right: clamp(20px, 4vw, 64px);
+
+  color: var(--color-muted);
+
+  transition-delay: 0.12s;
+}
+
+.noa-hint {
+  bottom: 22px;
+  left: 50%;
+
+  transform: translate(-50%, 10px);
+
+  color: var(--color-paper);
+
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  white-space: nowrap;
+
+  transition-delay: 0.5s;
+}
+
+/* =========================================================
+   CREDIT PILL
+========================================================= */
+
+.noa-credit {
+  position: fixed;
+  z-index: 9;
+
+  bottom: 20px;
+  left: 20px;
+
+  display: inline-flex;
+  align-items: center;
+
+  min-height: 32px;
+  padding: 8px 12px;
+
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+
+  background: var(--color-surface);
+
+  box-shadow:
+    0 0 0 1px var(--color-line),
+    0 10px 24px -12px #0006;
+
+  color: var(--color-ink);
+
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+
+  text-decoration: none;
+  white-space: nowrap;
+
+  opacity: 0;
+  transform: translateY(8px);
+
+  pointer-events: auto;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--color-paper);
+    outline: none;
+  }
+}
+
+.noa-page[data-phase='ready'] .noa-credit {
+  animation: credit-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) 4s both;
+}
+
+@keyframes credit-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   TABLET / MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+  .noa-name,
+  .noa-tagline {
+    top: 72px;
+    font-size: 16px;
+
+    transform: translateY(10px);
+  }
+
+  .noa-page[data-phase='ready'] {
+    .noa-name,
+    .noa-tagline {
+      transform: translateY(0);
+    }
+  }
+
+  .noa-name {
+    left: 20px;
+  }
+
+  .noa-tagline {
+    right: 20px;
+  }
+
+  .noa-hint {
+    bottom: 60px;
+  }
+}
+
+@media (max-width: 600px) {
+  .noa-credit {
+    right: 12px;
+    bottom: 12px;
+    left: auto;
+
+    padding: 6px 9px;
+
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 390px) {
+  .noa-name,
+  .noa-tagline {
+    font-size: 14px;
+  }
+
+  .noa-name {
+    left: 16px;
+  }
+
+  .noa-tagline {
+    right: 16px;
+  }
+
+  .noa-logo {
+    left: 16px;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .noa-page *,
+  .noa-page *::before,
+  .noa-page *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .noa-page[data-phase='ready'] {
+    .noa-loader {
+      display: none;
+    }
+  }
+
+  .noa-credit {
+    opacity: 1;
+    transform: none;
+  }
+}

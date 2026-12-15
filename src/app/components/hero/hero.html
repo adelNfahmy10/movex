@@ -1,0 +1,196 @@
+<div
+  class="hero"
+  [class.menu-open]="menuOpen"
+  [class.grid-view]="gridView"
+  [class.lightbox-open]="selectedImage !== null"
+  [class.deep]="deep"
+  [class.revealed]="revealed"
+>
+  <!-- 3D Stage -->
+  <div class="scroll-track"></div>
+
+  <section
+    #stage
+    class="stage"
+    (pointerdown)="onPointerDown($event)"
+    (pointermove)="onPointerMove($event)"
+    (pointerup)="onPointerUp($event)"
+    (pointercancel)="onPointerUp($event)"
+  >
+    <div #world class="world">
+      <div class="orb">
+        @for (item of images; track $index; let i = $index) {
+          <button
+            class="sphere-card"
+            [class.tall]="item.tall"
+            [style.width.px]="cardWidth"
+            [style.height.px]="cardHeight(item)"
+            [style.transform]="sphereTransform(i)"
+            [style.opacity]="cardOpacity[i] ?? 1"
+            [style.--d]="cardShade[i] ?? 0"
+            (keydown)="onCardKeydown(item, $event)"
+            [attr.aria-label]="'View ' + item.title"
+          >
+            <figure>
+              <img [src]="item.file" [alt]="item.title" draggable="false" loading="eager" />
+            </figure>
+          </button>
+        }
+      </div>
+
+      <h1 #headline class="headline">
+        <span class="headline-inner">
+          <span class="word" [style.--i]="[1, 2, 4, 5, 6, 7, 8, 9]">MOVEX PRODUCTS</span>
+        </span>
+      </h1>
+    </div>
+  </section>
+
+  <div class="vignette"></div>
+
+  <!-- Header -->
+  <header class="header chrome">
+    <a class="wordmark" href="#" (click)="goHome($event)"> MOVEX</a>
+
+    <button
+      class="menu-btn"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen"
+      aria-label="Toggle menu"
+    >
+      <span class="menu-label">{{ menuOpen ? 'Close' : 'Menu' }}</span>
+      <span class="bars"><i></i><i></i></span>
+    </button>
+  </header>
+
+  <!-- Photographer Info -->
+  <aside class="bio chrome">
+    <div class="who">
+      <img [src]="avatarUrl" alt="MOVEX" />
+      <b>MOVEX</b>
+    </div>
+    <p>
+      Wildlife photography is less about taking pictures and more about learning when not to move.
+      Every frame in this archive was captured in natural conditions without intervention.
+    </p>
+  </aside>
+
+  <div class="colophon chrome">Field Notes 2026</div>
+
+  <!-- Grid Toggle -->
+  <button class="grid-btn" (click)="toggleGrid()" aria-label="Toggle grid view">
+    <b></b><b></b><b></b><b></b>
+  </button>
+
+  <div class="cue chrome">
+    <s></s>
+    <span>Drag to rotate</span>
+  </div>
+
+  <!-- Fullscreen Menu -->
+  <div class="menu-panel">
+    <nav>
+      <a href="#archive" (click)="navigateMenu('archive', $event)">The Archive</a>
+      <a href="#notes" (click)="navigateMenu('notes', $event)">Field Notes</a>
+      <a href="#studio" (click)="navigateMenu('studio', $event)">Studio</a>
+      <a href="#contact" (click)="navigateMenu('contact', $event)">Contact</a>
+    </nav>
+
+    <div class="menu-address">
+      Nairobi · Cape Town · Reykjavík<br />
+      studio&#64;MOVEX.photo
+    </div>
+  </div>
+
+  <!-- Grid Gallery -->
+  <section #gridSection class="grid-gallery">
+    <div class="grid-heading">
+      <span>01 / THE COLLECTION</span>
+      <h2>Wildlife Archive</h2>
+      <button (click)="toggleGrid()">Close Archive ✕</button>
+    </div>
+
+    <div class="grid-rows">
+      @for (item of images; track item.id) {
+        <figure class="grid-item" (click)="openImage(item, $event)">
+          <img [src]="item.file" [alt]="item.title" loading="lazy" />
+          <figcaption>{{ item.title }}</figcaption>
+        </figure>
+      }
+    </div>
+  </section>
+
+  <!-- Image Lightbox -->
+  <section
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="selectedImage?.title || 'Image preview'"
+  >
+    <div class="lightbox-scrim" (click)="closeImage()"></div>
+
+    @if (selectedImage; as selected) {
+      <div class="lightbox-plate">
+        <div class="lightbox-shot">
+          <img [src]="selected.file" [alt]="selected.title" />
+
+          <button class="close-btn" (click)="closeImage()">Close ✕</button>
+        </div>
+
+        <div class="lightbox-meta">
+          <div>
+            <h2>{{ selected.title }}</h2>
+            <span>{{ selected.location }}</span>
+          </div>
+
+          <p>{{ selected.note }}</p>
+        </div>
+      </div>
+    }
+  </section>
+
+  <!-- Intro Video -->
+  @if (introVisible) {
+    <section
+      class="intro"
+      [class.closing]="introClosing"
+      [class.gone]="introGone"
+      [class.no-video]="videoError"
+    >
+      <div class="video-fallback"></div>
+
+      <video
+        #introVideo
+        muted
+        autoplay
+        playsinline
+        preload="auto"
+        disablePictureInPicture
+        (ended)="finishIntro()"
+        (error)="onVideoError()"
+      >
+        <source [src]="introVideoUrl" type="video/mp4" />
+      </video>
+
+      <div class="intro-veil"></div>
+
+      <button class="skip-btn" (click)="finishIntro()">Skip <span>→</span></button>
+    </section>
+  }
+
+  <!-- Loading Splash -->
+  @if (splashVisible) {
+    <section class="splash" [class.out]="splashClosing">
+      <div class="splash-mark">MOVEX <em>Productions</em></div>
+
+      <div class="progress-track">
+        <span [style.transform]="'scaleX(' + loadingProgress + ')'"></span>
+      </div>
+
+      <div class="splash-tag">FIELD NOTES 2026</div>
+    </section>
+  }
+
+  <!-- Custom Cursor -->
+  <div #cursor class="custom-cursor"></div>
+</div>

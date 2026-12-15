@@ -873,14 +873,6 @@ export class Hero implements OnDestroy {
 
     this.pointerFine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
 
-    const onScroll = () => {
-      const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-
-      if (window.scrollY > max + 1 || window.scrollY > window.innerHeight * 0.16 + 1) {
-        window.scrollTo(0, Math.min(max, window.innerHeight * 0.16));
-      }
-    };
-
     const onResize = () => this.layout();
 
     const onKeydown = (event: KeyboardEvent) => {
@@ -909,15 +901,14 @@ export class Hero implements OnDestroy {
       cursor.classList.toggle('wide', !!element?.closest('button, a, figure'));
     };
 
-    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);
     window.addEventListener('keydown', onKeydown);
+
     window.addEventListener('pointermove', onPointerMove, {
       passive: true,
     });
 
     this.cleanup.push(
-      () => window.removeEventListener('scroll', onScroll),
       () => window.removeEventListener('resize', onResize),
       () => window.removeEventListener('keydown', onKeydown),
       () => window.removeEventListener('pointermove', onPointerMove),

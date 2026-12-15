@@ -24,6 +24,10 @@
   font-display: swap;
 }
 
+/* =========================================================
+   MOVEX — DESIGN TOKENS
+========================================================= */
+
 :host {
   display: block;
   width: 100%;
@@ -52,20 +56,27 @@
   box-sizing: border-box;
 }
 
+/* =========================================================
+   MAIN PAGE
+========================================================= */
+
 .noa-page {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
+  position: relative;
+  inset: auto;
+  z-index: 1;
+
   width: 100%;
-  height: 100%;
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 650px;
+
   overflow: hidden;
-  isolation: isolate;
 
   background: var(--color-night);
   color: var(--color-paper);
 
   font-family: var(--font-sans);
+
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
@@ -78,6 +89,7 @@
     position: absolute;
     inset: 0;
     z-index: 8;
+
     pointer-events: none;
 
     opacity: 0.05;
@@ -88,12 +100,14 @@
     background-repeat: repeat;
   }
 
+  /* Ready state */
   &[data-phase='ready'] {
     cursor: none;
 
     .noa-loader {
       opacity: 0;
       visibility: hidden;
+
       transition:
         opacity 0.5s ease 0.15s,
         visibility 0s linear 0.65s;
@@ -104,10 +118,14 @@
       transform: translateY(0);
     }
 
-    .noa-name,
-    .noa-tagline {
+    .noa-about-copy {
       opacity: 1;
       transform: translateY(-50%);
+    }
+
+    .noa-about-meta {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .noa-hint {
@@ -116,6 +134,7 @@
     }
   }
 
+  /* Error state */
   &[data-phase='error'] {
     cursor: default;
 
@@ -139,15 +158,19 @@
 
 /* =========================================================
    WEBGL STAGE
+   Three.js canvas — unchanged
 ========================================================= */
 
 .noa-stage {
   position: absolute;
   inset: 0;
   z-index: 0;
+
   width: 100%;
   height: 100%;
+
   overflow: hidden;
+  pointer-events: none;
 
   canvas {
     display: block;
@@ -241,30 +264,17 @@
 }
 
 /* =========================================================
-   TYPOGRAPHY
+   BRAND LOGO
 ========================================================= */
 
-.noa-logo,
-.noa-name,
-.noa-tagline,
-.noa-hint {
+.noa-logo {
   position: absolute;
-  z-index: 6;
+  top: 20px;
+  left: clamp(20px, 4vw, 64px);
+  z-index: 7;
 
   margin: 0;
   padding: 0;
-
-  opacity: 0;
-  pointer-events: none;
-
-  transition:
-    opacity 0.9s ease,
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.noa-logo {
-  top: 20px;
-  left: clamp(20px, 4vw, 64px);
 
   color: var(--color-paper);
 
@@ -275,9 +285,14 @@
 
   text-decoration: none;
 
+  opacity: 0;
   pointer-events: auto;
 
   transform: translateY(5px);
+
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 
   &:hover,
   &:focus-visible {
@@ -290,38 +305,155 @@
   }
 }
 
-.noa-name,
-.noa-tagline {
+/* =========================================================
+   ABOUT INTRO
+========================================================= */
+
+.noa-about-copy {
+  position: absolute;
   top: 50%;
+  left: clamp(28px, 6vw, 90px);
+  z-index: 6;
 
-  font-family: var(--font-sans);
-  font-size: clamp(17px, 1.6vw, 24px);
-  font-weight: 400;
+  width: min(350px, 28vw);
 
-  letter-spacing: -0.01em;
-  line-height: 1.2;
+  margin: 0;
+  padding: 0;
 
-  white-space: nowrap;
+  transform: translateY(calc(-50% + 15px));
 
-  transform: translateY(calc(10px - 50%));
+  opacity: 0;
+  pointer-events: none;
+
+  transition:
+    opacity 1s ease,
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+
+  .noa-about-eyebrow {
+    display: block;
+
+    margin-bottom: 20px;
+
+    color: var(--color-tech);
+
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 400;
+
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 0;
+    padding: 0;
+
+    color: var(--color-paper);
+
+    font-family: var(--font-sans);
+    font-size: clamp(30px, 3.2vw, 48px);
+    font-weight: 400;
+
+    line-height: 1.08;
+    letter-spacing: -0.055em;
+
+    span {
+      display: block;
+
+      color: var(--color-muted);
+
+      font-family: var(--font-serif);
+      font-size: 1.2em;
+      font-style: italic;
+      font-weight: 400;
+
+      letter-spacing: -0.025em;
+    }
+  }
+
+  p {
+    max-width: 320px;
+
+    margin: 22px 0 0;
+    padding: 0;
+
+    color: rgba(240, 229, 200, 0.62);
+
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 400;
+
+    line-height: 1.9;
+    letter-spacing: 0.005em;
+  }
 }
 
-.noa-name {
-  left: clamp(20px, 4vw, 64px);
-  color: var(--color-paper);
+/* =========================================================
+   ABOUT META — OUR APPROACH
+========================================================= */
+
+.noa-about-meta {
+  position: absolute;
+  right: clamp(28px, 6vw, 90px);
+  bottom: 17%;
+  z-index: 6;
+
+  width: min(230px, 20vw);
+
+  margin: 0;
+  padding: 0;
+
+  opacity: 0;
+  transform: translateY(15px);
+
+  pointer-events: none;
+
+  transition:
+    opacity 1s ease 0.2s,
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+
+  .noa-meta-label {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: var(--color-tech);
+
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 400;
+
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  p {
+    margin: 0;
+    padding: 0;
+
+    color: rgba(240, 229, 200, 0.75);
+
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 400;
+
+    line-height: 1.4;
+  }
 }
 
-.noa-tagline {
-  right: clamp(20px, 4vw, 64px);
-
-  color: var(--color-muted);
-
-  transition-delay: 0.12s;
-}
+/* =========================================================
+   BOTTOM HINT
+========================================================= */
 
 .noa-hint {
+  position: absolute;
   bottom: 22px;
   left: 50%;
+  z-index: 7;
+
+  margin: 0;
+  padding: 0;
 
   transform: translate(-50%, 10px);
 
@@ -336,7 +468,12 @@
 
   white-space: nowrap;
 
-  transition-delay: 0.5s;
+  opacity: 0;
+  pointer-events: none;
+
+  transition:
+    opacity 0.9s ease 0.5s,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
 }
 
 /* =========================================================
@@ -405,62 +542,450 @@
 }
 
 /* =========================================================
-   TABLET / MOBILE
+   MOVEX — CINEMATIC VIDEO ORBIT
 ========================================================= */
 
-@media (max-width: 700px) {
-  .noa-name,
-  .noa-tagline {
-    top: 72px;
-    font-size: 16px;
+.noa-video-gallery {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 
-    transform: translateY(10px);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Remove column layout and position cards independently */
+.noa-video-column {
+  display: contents;
+}
+
+/* Base video card */
+.noa-video-card {
+  position: absolute;
+
+  width: clamp(190px, 22vw, 320px);
+  aspect-ratio: 16 / 10;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(240, 229, 200, 0.22);
+  border-radius: 4px;
+
+  background: #20231d;
+
+  opacity: 0;
+
+  transition:
+    opacity 1s ease,
+    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.5s ease,
+    box-shadow 0.5s ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background: linear-gradient(180deg, rgba(15, 17, 13, 0.02) 30%, rgba(15, 17, 13, 0.55) 100%);
+
+    pointer-events: none;
   }
 
-  .noa-page[data-phase='ready'] {
-    .noa-name,
-    .noa-tagline {
-      transform: translateY(0);
+  video {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    filter: saturate(0.78) brightness(0.82);
+
+    transition:
+      filter 0.7s ease,
+      transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &:hover {
+    border-color: rgba(240, 229, 200, 0.65);
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.22);
+
+    video {
+      filter: saturate(1) brightness(1);
+      transform: scale(1.06);
+    }
+  }
+}
+
+/* =========================================================
+   DESKTOP — ASYMMETRICAL DISTRIBUTION
+========================================================= */
+
+/* Upper left */
+.noa-video-card-one {
+  top: 13%;
+  left: 7%;
+
+  width: clamp(210px, 23vw, 330px);
+
+  transform: translate(-25px, 15px) rotate(-7deg) scale(0.96);
+}
+
+/* Lower left */
+.noa-video-card-two {
+  bottom: 12%;
+  left: 15%;
+
+  width: clamp(180px, 19vw, 270px);
+
+  transform: translate(-15px, 25px) rotate(5deg) scale(0.96);
+}
+
+/* Upper right */
+.noa-video-card-three {
+  top: 17%;
+  right: 8%;
+
+  width: clamp(190px, 21vw, 300px);
+
+  transform: translate(25px, 15px) rotate(6deg) scale(0.96);
+}
+
+/* Lower right */
+.noa-video-card-four {
+  right: 14%;
+  bottom: 10%;
+
+  width: clamp(210px, 22vw, 315px);
+
+  transform: translate(20px, 25px) rotate(-5deg) scale(0.96);
+}
+
+/* Video labels */
+.noa-video-index {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  z-index: 2;
+
+  color: var(--color-paper);
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+
+  i {
+    margin: 0 5px;
+
+    color: var(--color-tech);
+    font-style: normal;
+  }
+}
+
+/* Reveal animation */
+.noa-page[data-phase='ready'] {
+  .noa-video-card {
+    opacity: 0.88;
+    transform: translate(0, 0) rotate(0) scale(1);
+  }
+
+  .noa-video-card-one {
+    transition-delay: 0.12s;
+  }
+
+  .noa-video-card-two {
+    transition-delay: 0.26s;
+  }
+
+  .noa-video-card-three {
+    transition-delay: 0.4s;
+  }
+
+  .noa-video-card-four {
+    transition-delay: 0.54s;
+  }
+}
+
+/* =========================================================
+   LARGE TABLETS
+========================================================= */
+
+@media (max-width: 1100px) {
+  .noa-video-card {
+    width: clamp(170px, 23vw, 250px);
+  }
+
+  .noa-video-card-one {
+    top: 15%;
+    left: 3%;
+  }
+
+  .noa-video-card-two {
+    bottom: 13%;
+    left: 9%;
+  }
+
+  .noa-video-card-three {
+    top: 17%;
+    right: 3%;
+  }
+
+  .noa-video-card-four {
+    right: 8%;
+    bottom: 12%;
+  }
+
+  .noa-about-copy {
+    left: 30px;
+    width: 260px;
+
+    h1 {
+      font-size: 34px;
+    }
+
+    p {
+      font-size: 12px;
     }
   }
 
-  .noa-name {
-    left: 20px;
+  .noa-about-meta {
+    right: 30px;
+    bottom: 13%;
+
+    width: 180px;
+  }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 800px) {
+  .noa-video-card {
+    width: clamp(145px, 25vw, 210px);
+    aspect-ratio: 16 / 10;
   }
 
-  .noa-tagline {
-    right: 20px;
+  .noa-video-card-one {
+    top: 17%;
+    left: 2%;
+  }
+
+  .noa-video-card-two {
+    bottom: 14%;
+    left: 4%;
+  }
+
+  .noa-video-card-three {
+    top: 19%;
+    right: 2%;
+  }
+
+  .noa-video-card-four {
+    right: 4%;
+    bottom: 13%;
+  }
+
+  .noa-video-index {
+    font-size: 8px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+  .noa-about-copy {
+    top: 50%;
+    left: 24px;
+
+    width: min(270px, 43vw);
+
+    h1 {
+      font-size: 30px;
+    }
+
+    p {
+      margin-top: 14px;
+      font-size: 11px;
+      line-height: 1.75;
+    }
+
+    .noa-about-eyebrow {
+      margin-bottom: 12px;
+      font-size: 9px;
+    }
+  }
+
+  .noa-about-meta {
+    right: 24px;
+    bottom: 12%;
+
+    width: 155px;
+
+    p {
+      font-size: 17px;
+    }
   }
 
   .noa-hint {
     bottom: 60px;
+    font-size: 9px;
   }
 }
+
+/* =========================================================
+   MOBILE — FOUR CORNERS
+========================================================= */
 
 @media (max-width: 600px) {
-  .noa-credit {
-    right: 12px;
-    bottom: 12px;
-    left: auto;
+  .noa-video-card {
+    width: clamp(125px, 35vw, 175px);
+    aspect-ratio: 16 / 10;
 
-    padding: 6px 9px;
+    border-radius: 3px;
+  }
 
-    font-size: 11px;
+  .noa-video-card-one {
+    top: 15%;
+    left: -8px;
+  }
+
+  .noa-video-card-two {
+    bottom: 15%;
+    left: -5px;
+  }
+
+  .noa-video-card-three {
+    top: 19%;
+    right: -8px;
+  }
+
+  .noa-video-card-four {
+    right: -5px;
+    bottom: 13%;
+  }
+
+  .noa-video-index {
+    right: 7px;
+    bottom: 7px;
+    left: 7px;
+
+    font-size: 7px;
+    letter-spacing: 0.07em;
+  }
+
+  .noa-about-copy {
+    top: 112px;
+    left: 22px;
+
+    width: min(270px, 75vw);
+
+    transform: translateY(12px);
+
+    h1 {
+      font-size: 29px;
+    }
+
+    p {
+      max-width: 260px;
+
+      margin-top: 12px;
+
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .noa-about-eyebrow {
+      margin-bottom: 10px;
+      font-size: 9px;
+    }
+  }
+
+  .noa-about-meta {
+    right: 22px;
+    bottom: 95px;
+
+    width: 145px;
+
+    p {
+      font-size: 16px;
+    }
+  }
+
+  .noa-page[data-phase='ready'] {
+    .noa-about-copy {
+      transform: translateY(0);
+    }
+  }
+
+  .noa-hint {
+    bottom: 25px;
+
+    max-width: calc(100% - 32px);
+
+    font-size: 8px;
+    letter-spacing: 0.1em;
+  }
+
+  .noa-logo {
+    top: 20px;
+    left: 22px;
   }
 }
 
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
 @media (max-width: 390px) {
-  .noa-name,
-  .noa-tagline {
-    font-size: 14px;
+  .noa-video-card {
+    width: 34vw;
+    min-width: 116px;
+    max-width: 145px;
   }
 
-  .noa-name {
+  .noa-video-card-one {
+    top: 17%;
+    left: -12px;
+  }
+
+  .noa-video-card-two {
+    bottom: 16%;
+    left: -10px;
+  }
+
+  .noa-video-card-three {
+    top: 21%;
+    right: -12px;
+  }
+
+  .noa-video-card-four {
+    right: -10px;
+    bottom: 14%;
+  }
+
+  .noa-about-copy {
     left: 16px;
+
+    h1 {
+      font-size: 26px;
+    }
   }
 
-  .noa-tagline {
+  .noa-about-meta {
     right: 16px;
+    bottom: 85px;
+
+    width: 130px;
+
+    p {
+      font-size: 15px;
+    }
   }
 
   .noa-logo {
@@ -490,5 +1015,23 @@
   .noa-credit {
     opacity: 1;
     transform: none;
+  }
+
+  .noa-about-copy,
+  .noa-about-meta,
+  .noa-logo,
+  .noa-hint {
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   VIDEO REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .noa-video-card,
+  .noa-video-card video {
+    transition: none !important;
   }
 }

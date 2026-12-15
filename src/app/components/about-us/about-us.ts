@@ -111,18 +111,24 @@ export class AboutUs implements AfterViewInit, OnDestroy {
 
   private resizeObserver?: ResizeObserver;
 
-  private readonly onPointerMove = (event: PointerEvent): void => {
+  private updatePointer(event: PointerEvent): void {
+    const rect = this.stage.nativeElement.getBoundingClientRect();
+
+    if (!rect.width || !rect.height) return;
+
     this.pointerActive = true;
     this.lastPointerTime = performance.now();
-    this.pointerX = (event.clientX / window.innerWidth) * 2 - 1;
-    this.pointerY = -(event.clientY / window.innerHeight) * 2 + 1;
+
+    this.pointerX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    this.pointerY = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
+  }
+
+  private readonly onPointerMove = (event: PointerEvent): void => {
+    this.updatePointer(event);
   };
 
   private readonly onPointerDown = (event: PointerEvent): void => {
-    this.pointerActive = true;
-    this.lastPointerTime = performance.now();
-    this.pointerX = (event.clientX / window.innerWidth) * 2 - 1;
-    this.pointerY = -(event.clientY / window.innerHeight) * 2 + 1;
+    this.updatePointer(event);
   };
 
   private readonly onPointerLeave = (): void => {

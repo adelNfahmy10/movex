@@ -1,8 +1,49 @@
 <main #pageRoot class="noa-page" [attr.data-phase]="phase" [class.has-error]="phase === 'error'">
-  <!-- WebGL scene -->
+  <!-- WebGL Scene: Keep unchanged -->
   <div #stage class="noa-stage" aria-hidden="true"></div>
 
-  <!-- Loading ring -->
+  <!-- Video Gallery -->
+  <div class="noa-video-gallery" aria-hidden="true">
+    <!-- Left Videos -->
+    <div class="noa-video-column noa-video-left">
+      <article class="noa-video-card noa-video-card-one">
+        <video autoplay muted loop playsinline preload="metadata">
+          <source src="assets/about-us-images/vidoe-1.mp4" type="video/mp4" />
+        </video>
+
+        <span class="noa-video-index"> 01 <i>/</i> CREATIVE </span>
+      </article>
+
+      <article class="noa-video-card noa-video-card-two">
+        <video autoplay muted loop playsinline preload="metadata">
+          <source src="assets/about-us-images/vidoe-1.mp4" type="video/mp4" />
+        </video>
+
+        <span class="noa-video-index"> 02 <i>/</i> MOTION </span>
+      </article>
+    </div>
+
+    <!-- Right Videos -->
+    <div class="noa-video-column noa-video-right">
+      <article class="noa-video-card noa-video-card-three">
+        <video autoplay muted loop playsinline preload="metadata">
+          <source src="assets/about-us-images/vidoe-1.mp4" type="video/mp4" />
+        </video>
+
+        <span class="noa-video-index"> 03 <i>/</i> VISUALS </span>
+      </article>
+
+      <article class="noa-video-card noa-video-card-four">
+        <video autoplay muted loop playsinline preload="metadata">
+          <source src="assets/about-us-images/vidoe-1.mp4" type="video/mp4" />
+        </video>
+
+        <span class="noa-video-index"> 04 <i>/</i> STORIES </span>
+      </article>
+    </div>
+  </div>
+
+  <!-- Loading Ring -->
   <div
     class="noa-loader"
     role="progressbar"
@@ -31,20 +72,31 @@
     </span>
   </div>
 
-  <!-- Logo -->
-  <a class="noa-logo" href="./" aria-label="Noa home"> Noa. </a>
+  <!-- Brand Logo -->
+  <a class="noa-logo" href="./" aria-label="MOVEX home"> MOVEX. </a>
 
-  <!-- Main title -->
-  <h1 class="noa-name">Noa Ellsworth</h1>
+  <!-- About Us Intro -->
+  <section class="noa-about-copy" aria-label="About MOVEX Productions">
+    <span class="noa-about-eyebrow"> ABOUT MOVEX / 01 </span>
 
-  <!-- Tagline -->
-  <p class="noa-tagline">Grows quiet things with AI</p>
+    <h1>
+      We create
+      <span>experiences.</span>
+    </h1>
 
-  <!-- Interaction hint -->
-  <p class="noa-hint">Move the light</p>
+    <p>
+      A creative production company turning ideas into unforgettable moments through events, visuals
+      and experiences.
+    </p>
+  </section>
 
-  <!-- Credit -->
-  <a class="noa-credit" href="https://threejs.org/" target="_blank" rel="noopener noreferrer">
-    How this page was made →
-  </a>
+  <!-- About Us Statement -->
+  <div class="noa-about-meta">
+    <span class="noa-meta-label"> OUR APPROACH </span>
+
+    <p>Creative thinking. Precise execution. Lasting impact.</p>
+  </div>
+
+  <!-- Bottom Hint -->
+  <p class="noa-hint">BEYOND EXPECTATIONS — SINCE 2018</p>
 </main>

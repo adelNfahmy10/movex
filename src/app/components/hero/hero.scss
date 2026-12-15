@@ -3,6 +3,8 @@
   position: relative;
   width: 100%;
   min-height: 100vh;
+  height: auto;
+  overflow: visible;
   isolation: isolate;
 }
 .hero {
@@ -16,8 +18,8 @@
 
   position: relative;
   width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 116vh;
+  min-height: 116dvh;
   overflow: clip;
   background: var(--bg);
   color: var(--ink);
@@ -60,6 +62,7 @@
 
 .scroll-track {
   height: 116vh;
+  height: 116dvh;
   pointer-events: none;
 }
 

@@ -1,0 +1,82 @@
+<section
+  class="hero"
+  id="home"
+  (pointermove)="onPointerMove($event)"
+  (pointerleave)="onPointerLeave()"
+>
+  <!-- Cinematic Background -->
+  <div class="hero-background">
+    <div class="hero-background-base"></div>
+    <div class="hero-light hero-light-purple"></div>
+    <div class="hero-light hero-light-yellow"></div>
+    <div class="hero-grain"></div>
+
+    <div class="hero-background-word" aria-hidden="true">MOVEX</div>
+  </div>
+
+  <!-- Three.js Scene -->
+  <div #sceneHost class="hero-scene" aria-hidden="true"></div>
+
+  <!-- Content -->
+  <div class="hero-content">
+    <div class="hero-copy">
+      <div class="hero-kicker">
+        <span class="kicker-line"></span>
+        <span>EGYPTIAN EVENT PRODUCTION</span>
+        <span class="kicker-number">01 / 08</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="hero-title-line">WE CREATE</span>
+        <span class="hero-title-line hero-title-highlight"> THE <span>MOMENT.</span> </span>
+      </h1>
+
+      <p class="hero-description">
+        From the first spark of an idea to the final standing ovation. We turn ambitious visions
+        into extraordinary experiences.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#about-us" class="hero-primary-btn">
+          <span>DISCOVER MOVEX</span>
+          <span class="btn-arrow">↗</span>
+        </a>
+
+        <a href="#contact" class="hero-secondary-btn"> LET'S CREATE TOGETHER </a>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-art-label">
+        <span>CREATIVE ENERGY</span>
+        <span>01 — 2026</span>
+      </div>
+
+      <div class="hero-art-orbit"></div>
+    </div>
+  </div>
+
+  <!-- Oversized Brand Wordmark -->
+  <div class="hero-wordmark" aria-hidden="true">
+    <span>MOVEX</span>
+    <span class="wordmark-dot">.</span>
+  </div>
+
+  <!-- Bottom Information -->
+  <div class="hero-bottom">
+    <div class="hero-bottom-left">
+      <span class="bottom-indicator"></span>
+      <span>IDEA. CREATION. EXECUTION.</span>
+    </div>
+
+    <a href="#about-us" class="hero-scroll">
+      <span>SCROLL TO EXPLORE</span>
+      <span class="scroll-line"></span>
+    </a>
+
+    <div class="hero-bottom-right">
+      <span>BASED IN EGYPT</span>
+      <span>BUILT FOR THE MOMENT</span>
+    </div>
+  </div>
+</section>

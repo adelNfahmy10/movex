@@ -1,0 +1,83 @@
+<section class="faqs-section" id="faqs">
+  <div class="faqs-container">
+    <div class="faqs-layout">
+      <!-- LEFT CONTENT -->
+      <div class="faqs-intro">
+        <div class="faqs-eyebrow">
+          <span class="movex-eyebrow">GOOD TO KNOW</span>
+          <span class="faqs-index">05 / QUESTIONS & ANSWERS</span>
+        </div>
+
+        <h2>
+          GOT<br />
+          <span>QUESTIONS?</span>
+        </h2>
+
+        <p class="faqs-description">
+          Everything you need to know before bringing your next big idea to life.
+        </p>
+
+        <div class="faqs-contact">
+          <span>STILL HAVE QUESTIONS?</span>
+          <a href="#contact">
+            LET'S TALK
+            <span>↗</span>
+          </a>
+        </div>
+
+        <div class="faqs-decoration">?</div>
+      </div>
+
+      <!-- RIGHT ACCORDION -->
+      <div class="faqs-list">
+        @for (faq of faqs; track faq.id; let i = $index) {
+          <article class="faq-item" [class.is-open]="activeFaq === faq.id">
+            <button
+              class="faq-question"
+              type="button"
+              [attr.aria-expanded]="activeFaq === faq.id"
+              [attr.aria-controls]="'faq-answer-' + faq.id"
+              (click)="toggleFaq(faq.id)"
+            >
+              <span class="faq-number">
+                {{ (i + 1).toString().padStart(2, '0') }}
+              </span>
+
+              <span class="faq-question-text">
+                {{ faq.question }}
+              </span>
+
+              <span class="faq-icon" aria-hidden="true">
+                <span></span>
+                <span></span>
+              </span>
+            </button>
+
+            <div
+              class="faq-answer"
+              [id]="'faq-answer-' + faq.id"
+              [attr.aria-hidden]="activeFaq !== faq.id"
+              [style.gridTemplateRows]="activeFaq === faq.id ? '1fr' : '0fr'"
+            >
+              <div class="faq-answer-inner">
+                <p>{{ faq.answer }}</p>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+
+    <!-- BOTTOM STATEMENT -->
+    <div class="faqs-bottom">
+      <span>IDEA TO EXECUTION</span>
+
+      <p>
+        THE RIGHT MOMENT
+        <span>STARTS WITH THE RIGHT TEAM.</span>
+      </p>
+
+      <span>MOVEX PRODUCTIONS © 2026</span>
+    </div>
+  </div>
+</section>

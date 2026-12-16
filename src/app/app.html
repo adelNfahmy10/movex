@@ -1,1 +1,13 @@
-<app-home></app-home>
+<router-outlet></router-outlet>
+
+<button
+  class="scroll-top"
+  [class.visible]="showScrollTop()"
+  [attr.aria-hidden]="!showScrollTop()"
+  [attr.tabindex]="showScrollTop() ? 0 : -1"
+  type="button"
+  aria-label="Scroll to top"
+  (click)="scrollToTop()"
+>
+  <span class="scroll-top-icon">↑</span>
+</button>

@@ -1,25 +1,244 @@
-/* You can add global styles to this file, and also import other style files */
-body,
-html {
-  padding: 0;
+/* =========================================
+   MOVEX PRODUCTIONS — GLOBAL DESIGN SYSTEM
+========================================= */
+
+@font-face {
+  font-family: 'Argentum Sans';
+  src: url('/assets/fonts/ArgentumSans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Argentum Sans';
+  src: url('/assets/fonts/ArgentumSans-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Argentum Sans';
+  src: url('/assets/fonts/ArgentumSans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Brand */
+  --movex-yellow: #ffd728;
+  --movex-purple: #390067;
+  --movex-lavender: #eacffc;
+  --movex-deep-purple: #240046;
+
+  /* Backgrounds */
+  --movex-black: #09070d;
+  --movex-dark: #100b17;
+  --movex-surface: #171020;
+
+  /* Text */
+  --movex-white: #ffffff;
+  --movex-text: #f5effa;
+  --movex-muted: #a99eb3;
+
+  /* Effects */
+  --movex-border: rgba(234, 207, 252, 0.14);
+  --movex-yellow-glow: rgba(255, 215, 40, 0.18);
+  --movex-purple-glow: rgba(57, 0, 103, 0.32);
+
+  /* Typography */
+  --font-primary: 'Argentum Sans', sans-serif;
+
+  /* Layout */
+  --page-width: 1440px;
+  --page-gutter: clamp(20px, 5vw, 88px);
+  --section-spacing: clamp(90px, 12vw, 180px);
+
+  /* Motion */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expressive: cubic-bezier(0.76, 0, 0.24, 1);
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
   margin: 0;
+  padding: 0;
 }
-/* width */
+
+html {
+  scroll-behavior: auto;
+  background: var(--movex-black);
+  scroll-padding-top: 0;
+}
+
+body {
+  min-width: 320px;
+  font-family: var(--font-primary);
+  background: var(--movex-black);
+  color: var(--movex-white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-primary);
+}
+
+button,
+input,
+textarea,
+select {
+  font-size: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+::selection {
+  color: var(--movex-black);
+  background: var(--movex-yellow);
+}
+
+/* =========================================
+   GLOBAL UTILITIES
+========================================= */
+
+.movex-page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  isolation: isolate;
+  background: var(--movex-black);
+}
+
+.movex-container {
+  width: min(calc(100% - (var(--page-gutter) * 2)), var(--page-width));
+  margin-inline: auto;
+}
+
+.movex-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--movex-yellow);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.movex-eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+}
+
+.movex-heading {
+  font-size: clamp(48px, 8vw, 120px);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.065em;
+}
+
+.movex-gradient-text {
+  background: linear-gradient(
+    110deg,
+    var(--movex-yellow) 0%,
+    var(--movex-lavender) 55%,
+    #ffffff 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.movex-outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.65);
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 7px;
 }
 
-/* Track */
 ::-webkit-scrollbar-track {
-  background: #000;
+  background: var(--movex-black);
 }
 
-/* Handle */
 ::-webkit-scrollbar-thumb {
-  background: #8888883a;
+  background: var(--movex-purple);
+  border-radius: 20px;
 }
 
-/* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: var(--movex-yellow);
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+:focus-visible {
+  outline: 2px solid var(--movex-yellow);
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   RESPONSIVE BASE
+========================================= */
+
+@media (max-width: 768px) {
+  :root {
+    --page-gutter: 22px;
+    --section-spacing: 90px;
+  }
+
+  .movex-heading {
+    letter-spacing: -0.045em;
+  }
 }

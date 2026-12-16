@@ -30,31 +30,61 @@ export class Footer implements AfterViewInit, OnDestroy {
       if (!root) return;
 
       this.gsapContext = gsap.context(() => {
-        gsap.from('.footer-main-content', {
-          y: 55,
-          opacity: 0,
-          duration: 1,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: root,
-            start: 'top 82%',
-            once: true,
-          },
-        });
+        const mainContent = root.querySelector('.footer-main-content');
+        const bottomContent = root.querySelector('.footer-bottom');
 
-        gsap.from('.footer-bottom', {
-          y: 20,
-          opacity: 0,
-          duration: 0.8,
-          delay: 0.15,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: root,
-            start: 'top 82%',
-            once: true,
+        // No scroll available: show footer immediately.
+        const hasScrollableContent =
+          document.documentElement.scrollHeight > window.innerHeight + 10;
+
+        if (!hasScrollableContent) {
+          gsap.set([mainContent, bottomContent], {
+            clearProps: 'all',
+          });
+          return;
+        }
+
+        gsap.fromTo(
+          mainContent,
+          {
+            y: 35,
+            autoAlpha: 0,
           },
-        });
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.9,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: root,
+              start: 'top 95%',
+              once: true,
+            },
+          },
+        );
+
+        gsap.fromTo(
+          bottomContent,
+          {
+            y: 15,
+            autoAlpha: 0,
+          },
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.7,
+            delay: 0.1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: root,
+              start: 'top 95%',
+              once: true,
+            },
+          },
+        );
       }, root);
+
+      ScrollTrigger.refresh();
     } catch (error) {
       console.error('Footer animation initialization failed:', error);
     }

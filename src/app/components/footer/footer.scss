@@ -30,6 +30,8 @@
   width: 100%;
   max-width: 1600px;
   margin: 0 auto;
+  visibility: visible;
+  opacity: 1;
 }
 
 .footer-topline {
@@ -254,6 +256,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  visibility: visible;
+  opacity: 1;
   gap: 20px;
   width: 100%;
   max-width: 1600px;

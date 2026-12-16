@@ -18,7 +18,9 @@
   margin-inline: auto;
 }
 
-/* Heading */
+/* =========================
+   HEADING
+========================= */
 
 .services-heading {
   margin-bottom: clamp(55px, 7vw, 95px);
@@ -63,13 +65,19 @@
   }
 }
 
-/* Grid */
+/* =========================
+   SERVICES GRID
+========================= */
 
 .services-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 18px;
 }
+
+/* =========================
+   SERVICE CARDS
+========================= */
 
 .service-card {
   position: relative;
@@ -102,32 +110,43 @@
   }
 }
 
-.service-card-large {
-  grid-column: span 7;
-  min-height: 560px;
-}
-
+/* Corporate Events */
 .service-card-tall {
   grid-column: span 5;
   min-height: 560px;
 }
 
+/* Product Launches */
 .service-card-medium {
-  grid-column: span 5;
-  min-height: 480px;
-}
-
-.service-card-wide {
   grid-column: span 7;
   min-height: 480px;
 }
 
+/* Brand Activations */
+.service-card-wide {
+  grid-column: span 12;
+  min-height: 480px;
+}
+
+/* Event Production */
 .service-card-production {
-  grid-column: 1 / -1;
+  grid-column: span 12;
   min-height: 390px;
 }
 
-/* Image */
+/* Graduation Ceremonies - Last Card */
+.service-card-graduation {
+  grid-column: span 12;
+  min-height: 520px;
+
+  .service-image {
+    object-position: center 45%;
+  }
+}
+
+/* =========================
+   IMAGE
+========================= */
 
 .service-image-wrap {
   position: absolute;
@@ -176,7 +195,9 @@
   transition: opacity 0.7s ease;
 }
 
-/* Card details */
+/* =========================
+   CARD TOP
+========================= */
 
 .service-card-top {
   position: absolute;
@@ -187,6 +208,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 15px;
+  padding-right: 38px;
 }
 
 .service-number {
@@ -211,6 +233,10 @@
   letter-spacing: 0.16em;
   text-align: right;
 }
+
+/* =========================
+   CARD CONTENT
+========================= */
 
 .service-card-content {
   position: absolute;
@@ -250,6 +276,10 @@
   }
 }
 
+/* =========================
+   SERVICE TAGS
+========================= */
+
 .service-tags {
   display: flex;
   flex-wrap: wrap;
@@ -270,6 +300,10 @@
   }
 }
 
+/* =========================
+   CARD ARROW
+========================= */
+
 .service-card-arrow {
   position: absolute;
   top: 27px;
@@ -282,13 +316,9 @@
     transform 0.35s ease;
 }
 
-/* Avoid arrow overlapping category */
-
-.service-card-top {
-  padding-right: 38px;
-}
-
-/* Production layout */
+/* =========================
+   EVENT PRODUCTION LAYOUT
+========================= */
 
 .service-card-production {
   .service-image {
@@ -323,7 +353,23 @@
   }
 }
 
-/* Bottom CTA */
+/* =========================
+   GRADUATION LAYOUT
+========================= */
+
+.service-card-graduation {
+  .service-image {
+    object-position: center 45%;
+  }
+
+  .service-card-content {
+    max-width: 760px;
+  }
+}
+
+/* =========================
+   BOTTOM CTA
+========================= */
 
 .services-bottom {
   display: grid;
@@ -369,7 +415,9 @@
   margin-top: -5px;
 }
 
-/* Tablet */
+/* =========================
+   TABLET
+========================= */
 
 @media (max-width: 1000px) {
   .services-title-wrap {
@@ -381,14 +429,18 @@
     }
   }
 
-  .service-card-large,
   .service-card-tall {
     min-height: 480px;
   }
 
-  .service-card-medium,
-  .service-card-wide {
+  .service-card-medium {
     min-height: 430px;
+  }
+
+  .service-card-wide,
+  .service-card-production,
+  .service-card-graduation {
+    min-height: 440px;
   }
 
   .service-card-content {
@@ -411,7 +463,9 @@
   }
 }
 
-/* Mobile */
+/* =========================
+   MOBILE
+========================= */
 
 @media (max-width: 700px) {
   .services-section {
@@ -452,21 +506,16 @@
   }
 
   .service-card,
-  .service-card-large,
   .service-card-tall,
   .service-card-medium,
   .service-card-wide,
-  .service-card-production {
+  .service-card-production,
+  .service-card-graduation {
     grid-column: auto;
     min-height: 440px;
   }
 
-  .service-card-large,
-  .service-card-tall {
-    min-height: 460px;
-  }
-
-  .service-card-production {
+  .service-card-graduation {
     min-height: 460px;
   }
 
@@ -543,17 +592,21 @@
   }
 }
 
+/* =========================
+   SMALL MOBILE
+========================= */
+
 @media (max-width: 390px) {
   .services-title-wrap h2 {
     font-size: 49px;
   }
 
   .service-card,
-  .service-card-large,
   .service-card-tall,
   .service-card-medium,
   .service-card-wide,
-  .service-card-production {
+  .service-card-production,
+  .service-card-graduation {
     min-height: 420px;
   }
 
@@ -565,6 +618,10 @@
     font-size: 34px;
   }
 }
+
+/* =========================
+   REDUCED MOTION
+========================= */
 
 @media (prefers-reduced-motion: reduce) {
   .service-image,

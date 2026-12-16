@@ -1,0 +1,84 @@
+name: Deploy Movex to VPS
+
+on:
+  push:
+    branches:
+      - master
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: movex-production-deploy
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    name: Build and Deploy Movex
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Setup Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # 3. Install dependencies
+      - name: Install dependencies
+        run: npm ci
+
+      # 4. Build Angular production
+      - name: Build Angular
+        run: npm run build
+
+      # 5. Verify build output
+      - name: Verify build output
+        run: |
+          if [ ! -f "dist/movex/browser/index.html" ]; then
+            echo "ERROR: Angular browser build not found!"
+            exit 1
+          fi
+
+          echo "Movex production build is ready."
+
+      # 6. Prepare SSH
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.MOVEX_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.MOVEX_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/movex_key
+          chmod 600 ~/.ssh/movex_key
+
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      # 7. Deploy to VPS
+      - name: Deploy to Movex VPS
+        env:
+          MOVEX_HOST: ${{ secrets.MOVEX_HOST }}
+          MOVEX_USER: ${{ secrets.MOVEX_USER }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rsync
+
+          rsync -az --delete \
+            --chmod=D2775,F664 \
+            -e "ssh -i ~/.ssh/movex_key -o UserKnownHostsFile=~/.ssh/known_hosts -o StrictHostKeyChecking=yes" \
+            dist/movex/browser/ \
+            "${MOVEX_USER}@${MOVEX_HOST}:/var/www/movex/html/"
+
+      # 8. Deployment completed
+      - name: Deployment completed
+        run: echo "Movex deployed successfully!"

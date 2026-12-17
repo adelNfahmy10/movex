@@ -73,7 +73,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y rsync
 
-          rsync -az --delete \
+          rsync -rz --delete \
             --chmod=D2775,F664 \
             -e "ssh -i ~/.ssh/movex_key -o UserKnownHostsFile=~/.ssh/known_hosts -o StrictHostKeyChecking=yes" \
             dist/movex/browser/ \

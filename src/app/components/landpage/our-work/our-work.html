@@ -15,10 +15,12 @@
 
         <div class="work-heading-side">
           <span class="work-heading-symbol">✳</span>
+
           <p>
             Every event tells a story. These are some of the moments we've had the privilege to
             create.
           </p>
+
           <span class="work-count">01 — 05 / SELECTED WORK</span>
         </div>
       </div>
@@ -34,16 +36,6 @@
         (click)="setFilter('All')"
       >
         All <span>05</span>
-      </button>
-
-      <button
-        type="button"
-        class="work-filter"
-        [class.active]="activeFilter() === 'Graduation'"
-        [attr.aria-pressed]="activeFilter() === 'Graduation'"
-        (click)="setFilter('Graduation')"
-      >
-        Graduation
       </button>
 
       <button
@@ -74,6 +66,16 @@
         (click)="setFilter('Special Events')"
       >
         Special Events
+      </button>
+
+      <button
+        type="button"
+        class="work-filter"
+        [class.active]="activeFilter() === 'Graduation'"
+        [attr.aria-pressed]="activeFilter() === 'Graduation'"
+        (click)="setFilter('Graduation')"
+      >
+        Graduation
       </button>
     </div>
 
@@ -126,7 +128,7 @@
         </article>
       }
 
-      @if (filteredProjects.length === 0) {
+      @if (filteredProjects().length === 0) {
         <div class="work-empty">
           <span>✳</span>
           <p>More moments are on their way.</p>
@@ -137,8 +139,12 @@
     <!-- FOOTER -->
     <div class="work-footer">
       <div class="work-footer-copy">
-        <span class="work-footer-label">YOUR STORY COULD BE NEXT</span>
-        <h3>LET'S CREATE<br /><span>YOUR MOMENT.</span></h3>
+        <span class="work-footer-label"> YOUR STORY COULD BE NEXT </span>
+
+        <h3>
+          LET'S CREATE<br />
+          <span>YOUR MOMENT.</span>
+        </h3>
       </div>
 
       <a href="#contact" class="work-footer-cta">

@@ -40,25 +40,12 @@ export class OurWork implements AfterViewInit, OnDestroy {
 
   readonly activeFilter = signal<ProjectCategory>('All');
 
+  // PROJECTS ORDER
+  // Corporate → Brand Activation → Special Events → Graduation
   readonly projects: WorkProject[] = [
     {
-      id: 1,
-      number: '01',
-      title: 'The Graduation Experience',
-      category: 'Graduation',
-      description:
-        'A celebration designed to turn years of achievement into a moment worth remembering.',
-      location: 'Cairo, Egypt',
-      year: '2026',
-      image:
-        'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=2000&q=85',
-      imageAlt: 'Large live event with a spectacular stage and audience',
-      featured: true,
-      link: '#contact',
-    },
-    {
       id: 2,
-      number: '02',
+      number: '01',
       title: 'Beyond The Conference',
       category: 'Corporate',
       description:
@@ -72,7 +59,7 @@ export class OurWork implements AfterViewInit, OnDestroy {
     },
     {
       id: 3,
-      number: '03',
+      number: '02',
       title: 'The Brand Experience',
       category: 'Brand Activation',
       description: 'An immersive brand experience built to connect people with a story.',
@@ -85,7 +72,7 @@ export class OurWork implements AfterViewInit, OnDestroy {
     },
     {
       id: 4,
-      number: '04',
+      number: '03',
       title: 'A Night To Remember',
       category: 'Special Events',
       description:
@@ -95,6 +82,21 @@ export class OurWork implements AfterViewInit, OnDestroy {
       image:
         'https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1400&q=85',
       imageAlt: 'Live concert stage illuminated with dramatic lights',
+      link: '#contact',
+    },
+    {
+      id: 1,
+      number: '04',
+      title: 'The Graduation Experience',
+      category: 'Graduation',
+      description:
+        'A celebration designed to turn years of achievement into a moment worth remembering.',
+      location: 'Cairo, Egypt',
+      year: '2026',
+      image:
+        'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=2000&q=85',
+      imageAlt: 'Large live event with a spectacular stage and audience',
+      featured: true,
       link: '#contact',
     },
     {

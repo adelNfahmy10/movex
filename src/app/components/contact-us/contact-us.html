@@ -223,11 +223,11 @@
               </span>
 
               <div>
-                <strong>YOUR DETAILS ARE VALID.</strong>
+                <strong>YOUR INQUIRY HAS BEEN RECEIVED.</strong>
 
                 <p>
-                  Your information passed validation. Submission will be enabled once the contact
-                  service is connected.
+                  Thank you for reaching out to MOVEX. Our team will review your project details and
+                  get back to you soon.
                 </p>
               </div>
 
@@ -462,16 +462,24 @@
             </div>
 
             <!-- SUBMIT -->
-            <button class="submit-inquiry" type="submit" [disabled]="submitted()">
+            <button class="submit-inquiry" type="submit" [disabled]="submitted() || isSubmitting()">
               <span>
-                {{ submitted() ? 'DETAILS VALIDATED' : 'SUBMIT YOUR INQUIRY' }}
+                @if (isSubmitting()) {
+                  PROCESSING YOUR INQUIRY...
+                } @else if (submitted()) {
+                  INQUIRY SUBMITTED
+                } @else {
+                  SUBMIT YOUR INQUIRY
+                }
               </span>
 
               <span class="submit-arrow">
                 <i
                   class="fa-solid"
+                  [class.fa-spinner]="isSubmitting()"
+                  [class.fa-spin]="isSubmitting()"
                   [class.fa-check]="submitted()"
-                  [class.fa-arrow-up-right-from-square]="!submitted()"
+                  [class.fa-arrow-up-right-from-square]="!submitted() && !isSubmitting()"
                 ></i>
               </span>
             </button>

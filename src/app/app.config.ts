@@ -8,8 +8,9 @@ import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
 import { provideHttpClient } from '@angular/common/http';
 
-import { provideTranslateService } from '@ngx-translate/core';
-import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
+import { provideTranslateService, provideTranslateLoader } from '@ngx-translate/core';
+
+import { StaticTranslateLoader } from './static-translate.loader';
 
 import { routes } from './app.routes';
 
@@ -32,10 +33,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(),
 
     provideTranslateService({
-      loader: provideTranslateHttpLoader({
-        prefix: '/i18n/',
-        suffix: '.json',
-      }),
+      loader: provideTranslateLoader(StaticTranslateLoader),
       fallbackLang: 'en',
       lang: 'en',
     }),

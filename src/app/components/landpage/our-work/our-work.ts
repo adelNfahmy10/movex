@@ -10,6 +10,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -32,7 +33,7 @@ interface WorkProject {
 @Component({
   selector: 'app-our-work',
   standalone: true,
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, RouterLink],
   templateUrl: './our-work.html',
   styleUrl: './our-work.scss',
 })

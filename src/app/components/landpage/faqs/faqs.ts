@@ -8,6 +8,7 @@ import {
   PLATFORM_ID,
   inject,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -20,7 +21,7 @@ interface FaqItem {
 @Component({
   selector: 'app-faqs',
   standalone: true,
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, RouterLink],
   templateUrl: './faqs.html',
   styleUrl: './faqs.scss',
 })

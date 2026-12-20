@@ -15,13 +15,14 @@ import {
 import { TranslatePipe } from '@ngx-translate/core';
 
 import type * as ThreeTypes from 'three';
+import { RouterLink } from '@angular/router';
 
 type ThreeRuntime = typeof import('three');
 
 @Component({
   selector: 'app-hero',
   standalone: true,
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, RouterLink],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
 })

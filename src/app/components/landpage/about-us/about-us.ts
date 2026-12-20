@@ -8,13 +8,14 @@ import {
   PLATFORM_ID,
   inject,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-about-us',
   standalone: true,
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, RouterLink],
   templateUrl: './about-us.html',
   styleUrl: './about-us.scss',
 })

@@ -9,15 +9,18 @@ import {
   inject,
 } from '@angular/core';
 
+import { TranslatePipe } from '@ngx-translate/core';
+
 interface FaqItem {
   id: number;
-  question: string;
-  answer: string;
+  questionKey: string;
+  answerKey: string;
 }
 
 @Component({
   selector: 'app-faqs',
   standalone: true,
+  imports: [TranslatePipe],
   templateUrl: './faqs.html',
   styleUrl: './faqs.scss',
 })
@@ -31,39 +34,33 @@ export class Faqs implements AfterViewInit, OnDestroy {
   readonly faqs: FaqItem[] = [
     {
       id: 1,
-      question: 'What types of events do you organize?',
-      answer:
-        'We specialize in graduation ceremonies, corporate events, conferences, product launches, brand activations, and special celebrations. Every event is approached with a creative concept and a tailored production plan.',
+      questionKey: 'FAQ.QUESTIONS.EVENT_TYPES.QUESTION',
+      answerKey: 'FAQ.QUESTIONS.EVENT_TYPES.ANSWER',
     },
     {
       id: 2,
-      question: 'Do you handle the entire event from start to finish?',
-      answer:
-        'Absolutely. We manage the complete journey, from concept development and creative direction to design, planning, logistics, technical production, and on-ground execution.',
+      questionKey: 'FAQ.QUESTIONS.FULL_SERVICE.QUESTION',
+      answerKey: 'FAQ.QUESTIONS.FULL_SERVICE.ANSWER',
     },
     {
       id: 3,
-      question: 'How early should we contact MOVEX?',
-      answer:
-        'The earlier, the better. Reaching out a few months in advance gives us enough time to develop the concept, coordinate suppliers, plan logistics, and deliver every detail properly. For urgent projects, contact us and we will explore the possibilities.',
+      questionKey: 'FAQ.QUESTIONS.TIMELINE.QUESTION',
+      answerKey: 'FAQ.QUESTIONS.TIMELINE.ANSWER',
     },
     {
       id: 4,
-      question: 'Can you work with our budget?',
-      answer:
-        'Yes. We work with different project scopes and budgets. Once we understand your vision and requirements, we can suggest a suitable production approach and prioritize what matters most.',
+      questionKey: 'FAQ.QUESTIONS.BUDGET.QUESTION',
+      answerKey: 'FAQ.QUESTIONS.BUDGET.ANSWER',
     },
     {
       id: 5,
-      question: 'Do you provide venues and technical equipment?',
-      answer:
-        'We can coordinate venue requirements and production elements, including staging, lighting, sound, screens, and other technical needs as part of the overall event plan.',
+      questionKey: 'FAQ.QUESTIONS.VENUE_EQUIPMENT.QUESTION',
+      answerKey: 'FAQ.QUESTIONS.VENUE_EQUIPMENT.ANSWER',
     },
     {
       id: 6,
-      question: 'How do we get started?',
-      answer:
-        'Simply get in touch through our contact section. Tell us a little about your event, your goals, and your expected timeline. Our team will take it from there and discuss the next steps with you.',
+      questionKey: 'FAQ.QUESTIONS.GET_STARTED.QUESTION',
+      answerKey: 'FAQ.QUESTIONS.GET_STARTED.ANSWER',
     },
   ];
 

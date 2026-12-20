@@ -3,18 +3,21 @@
 
   <div class="footer-main-content">
     <div class="footer-topline">
-      <span>THE NEXT MOMENT STARTS HERE</span>
-      <span>06 / LET'S CREATE SOMETHING</span>
+      <span>{{ 'FOOTER.TOPLINE.LEFT' | translate }}</span>
+      <span>{{ 'FOOTER.TOPLINE.RIGHT' | translate }}</span>
     </div>
 
     <!-- Footer CTA -->
     <!--
     <div class="footer-cta">
-      <p class="footer-eyebrow">HAVE A PROJECT IN MIND?</p>
+      <p class="footer-eyebrow">{{ 'FOOTER.CTA.EYEBROW' | translate }}</p>
 
       <h2>
-        LET'S MAKE
-        <span>IT MATTER<span class="yellow-dot">.</span></span>
+        {{ 'FOOTER.CTA.TITLE_LINE_1' | translate }}
+        <span>
+          {{ 'FOOTER.CTA.TITLE_LINE_2' | translate }}
+          <span class="yellow-dot">.</span>
+        </span>
       </h2>
 
       <button
@@ -22,7 +25,7 @@
         class="footer-contact-link"
         (click)="navigateTo('contact')"
       >
-        <span>START A CONVERSATION</span>
+        <span>{{ 'FOOTER.CTA.BUTTON' | translate }}</span>
         <span class="contact-arrow">↗</span>
       </button>
     </div>
@@ -36,51 +39,73 @@
         <button
           class="footer-logo"
           type="button"
-          aria-label="Back to top"
+          [attr.aria-label]="'FOOTER.BRAND.ARIA_LABEL' | translate"
           (click)="navigateTo('home')"
         >
-          <img src="assets/logos/Logo-navbar-white-movex.png" alt="MOVEX Productions" />
+          <img
+            src="assets/logos/Logo-navbar-white-movex.png"
+            [attr.alt]="'FOOTER.BRAND.LOGO_ALT' | translate"
+          />
         </button>
 
         <p>
-          We create the moment.<br />
-          From idea to execution.
+          {{ 'FOOTER.BRAND.LINE_1' | translate }}<br />
+          {{ 'FOOTER.BRAND.LINE_2' | translate }}
         </p>
       </div>
 
       <!-- Explore -->
       <div class="footer-links-column">
-        <span class="footer-column-title">EXPLORE</span>
+        <span class="footer-column-title">
+          {{ 'FOOTER.EXPLORE.TITLE' | translate }}
+        </span>
 
-        <button type="button" (click)="navigateTo('about-us')">About Us</button>
+        <button type="button" (click)="navigateTo('about-us')">
+          {{ 'FOOTER.EXPLORE.ABOUT' | translate }}
+        </button>
 
-        <button type="button" (click)="navigateTo('services')">Services</button>
+        <button type="button" (click)="navigateTo('services')">
+          {{ 'FOOTER.EXPLORE.SERVICES' | translate }}
+        </button>
 
-        <button type="button" (click)="navigateTo('our-work')">Our Work</button>
+        <button type="button" (click)="navigateTo('our-work')">
+          {{ 'FOOTER.EXPLORE.WORK' | translate }}
+        </button>
 
-        <button type="button" (click)="navigateTo('faqs')">FAQs</button>
+        <button type="button" (click)="navigateTo('faqs')">
+          {{ 'FOOTER.EXPLORE.FAQS' | translate }}
+        </button>
       </div>
 
       <!-- Contact -->
       <div class="footer-links-column">
-        <span class="footer-column-title">GET IN TOUCH</span>
+        <span class="footer-column-title">
+          {{ 'FOOTER.CONTACT.TITLE' | translate }}
+        </span>
 
-        <button type="button" routerLink="/contact-us">Start a Project</button>
-        <button type="button" routerLink="/contact-us">Contact Us</button>
+        <button type="button" routerLink="/contact-us">
+          {{ 'FOOTER.CONTACT.START_PROJECT' | translate }}
+        </button>
+
+        <button type="button" routerLink="/contact-us">
+          {{ 'FOOTER.CONTACT.CONTACT_US' | translate }}
+        </button>
       </div>
 
       <!-- Social -->
       <div class="footer-social-column">
-        <span class="footer-column-title">FOLLOW MOVEX</span>
+        <span class="footer-column-title">
+          {{ 'FOOTER.SOCIAL.TITLE' | translate }}
+        </span>
 
-        <p>Follow our journey and discover the moments we create.</p>
+        <p>{{ 'FOOTER.SOCIAL.DESCRIPTION' | translate }}</p>
 
         <div class="footer-social-links">
           <a
             href="https://www.instagram.com/movexproductions?evlk=d2s4eHNwbjNpamlp"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Instagram"
+            [attr.aria-label]="'FOOTER.SOCIAL.INSTAGRAM' | translate"
           >
             <i class="fa-brands fa-instagram"></i>
           </a>
@@ -89,7 +114,7 @@
             href="https://www.facebook.com/share/19ri75AUvC/"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Facebook"
+            [attr.aria-label]="'FOOTER.SOCIAL.FACEBOOK' | translate"
           >
             <i class="fa-brands fa-facebook-f"></i>
           </a>
@@ -98,7 +123,7 @@
             href="https://www.tiktok.com/@YOUR_USERNAME"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="TikTok"
+            [attr.aria-label]="'FOOTER.SOCIAL.TIKTOK' | translate"
           >
             <i class="fa-brands fa-tiktok"></i>
           </a>
@@ -107,7 +132,7 @@
             href="https://www.linkedin.com/company/movex-productions/"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="LinkedIn"
+            [attr.aria-label]="'FOOTER.SOCIAL.LINKEDIN' | translate"
           >
             <i class="fa-brands fa-linkedin-in"></i>
           </a>
@@ -116,16 +141,19 @@
             href="https://wa.me/201145278000"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="WhatsApp"
+            [attr.aria-label]="'FOOTER.SOCIAL.WHATSAPP' | translate"
           >
             <i class="fa-brands fa-whatsapp"></i>
           </a>
 
-          <a href="tel:+201145278000" aria-label="Call us">
+          <a href="tel:+201145278000" [attr.aria-label]="'FOOTER.SOCIAL.CALL' | translate">
             <i class="fa-solid fa-phone"></i>
           </a>
 
-          <a href="mailto:info@movexproduction.com" aria-label="Email us">
+          <a
+            href="mailto:info@movexproduction.com"
+            [attr.aria-label]="'FOOTER.SOCIAL.EMAIL' | translate"
+          >
             <i class="fa-regular fa-envelope"></i>
           </a>
         </div>
@@ -135,8 +163,10 @@
 
   <!-- Bottom -->
   <div class="footer-bottom">
-    <span> © 2025 MOVEX PRODUCTIONS. ALL RIGHTS RESERVED. </span>
+    <span>
+      {{ 'FOOTER.BOTTOM.COPYRIGHT' | translate: { year: currentYear } }}
+    </span>
 
-    <span>MADE TO CREATE MOMENTS.</span>
+    <span>{{ 'FOOTER.BOTTOM.TAGLINE' | translate }}</span>
   </div>
 </footer>

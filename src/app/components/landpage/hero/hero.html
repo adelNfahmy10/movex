@@ -22,33 +22,40 @@
     <div class="hero-copy">
       <div class="hero-kicker">
         <span class="kicker-line"></span>
-        <span>EGYPTIAN EVENT PRODUCTION</span>
+        <span>{{ 'HERO.KICKER' | translate }}</span>
         <span class="kicker-number">01 / 08</span>
       </div>
 
       <h1 class="hero-title">
-        <span class="hero-title-line">WE CREATE</span>
-        <span class="hero-title-line hero-title-highlight"> THE <span>MOMENT.</span> </span>
+        <span class="hero-title-line">
+          {{ 'HERO.TITLE_LINE_1' | translate }}
+        </span>
+
+        <span class="hero-title-line hero-title-highlight">
+          {{ 'HERO.TITLE_LINE_2_PREFIX' | translate }}
+          <span>{{ 'HERO.TITLE_LINE_2_HIGHLIGHT' | translate }}</span>
+        </span>
       </h1>
 
       <p class="hero-description">
-        From the first spark of an idea to the final standing ovation. We turn ambitious visions
-        into extraordinary experiences.
+        {{ 'HERO.DESCRIPTION' | translate }}
       </p>
 
       <div class="hero-actions">
         <a href="#about-us" class="hero-primary-btn">
-          <span>DISCOVER MOVEX</span>
+          <span>{{ 'HERO.DISCOVER' | translate }}</span>
           <span class="btn-arrow">↗</span>
         </a>
 
-        <a href="#contact" class="hero-secondary-btn"> LET'S CREATE TOGETHER </a>
+        <a href="#contact" class="hero-secondary-btn">
+          {{ 'HERO.CREATE_TOGETHER' | translate }}
+        </a>
       </div>
     </div>
 
     <div class="hero-art" aria-hidden="true">
       <div class="hero-art-label">
-        <span>CREATIVE ENERGY</span>
+        <span>{{ 'HERO.ART_LABEL' | translate }}</span>
         <span>01 — 2026</span>
       </div>
 
@@ -66,17 +73,17 @@
   <div class="hero-bottom">
     <div class="hero-bottom-left">
       <span class="bottom-indicator"></span>
-      <span>IDEA. CREATION. EXECUTION.</span>
+      <span>{{ 'HERO.BOTTOM_TAGLINE' | translate }}</span>
     </div>
 
     <a href="#about-us" class="hero-scroll">
-      <span>SCROLL TO EXPLORE</span>
+      <span>{{ 'HERO.SCROLL' | translate }}</span>
       <span class="scroll-line"></span>
     </a>
 
     <div class="hero-bottom-right">
-      <span>BASED IN EGYPT</span>
-      <span>BUILT FOR THE MOMENT</span>
+      <span>{{ 'HERO.LOCATION' | translate }}</span>
+      <span>{{ 'HERO.BOTTOM_PROMISE' | translate }}</span>
     </div>
   </div>
 </section>

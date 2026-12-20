@@ -12,17 +12,32 @@
           [class.active]="activeSection() === link.target"
           (click)="navigateTo(link.target)"
         >
-          {{ link.label }}
+          {{ link.key | translate }}
         </button>
       }
 
-      <button type="button" class="nav-link" routerLink="/contact-us">Contact Us</button>
+      <button type="button" class="nav-link" routerLink="/contact-us">
+        {{ 'NAV.CONTACT' | translate }}
+      </button>
     </nav>
 
-    <button type="button" class="navbar-cta" routerLink="/contact-us">
-      <span>LET'S TALK</span>
-      <span class="cta-arrow">↗</span>
-    </button>
+    <div class="navbar-actions">
+      <button
+        type="button"
+        class="language-switch"
+        (click)="toggleLanguage()"
+        [attr.aria-label]="
+          languageService.currentLanguage() === 'en' ? 'Switch to Arabic' : 'Switch to English'
+        "
+      >
+        {{ languageService.currentLanguage() === 'en' ? 'عربي' : 'EN' }}
+      </button>
+
+      <button type="button" class="navbar-cta" routerLink="/contact-us">
+        <span>{{ 'NAV.LETS_TALK' | translate }}</span>
+        <span class="cta-arrow">↗</span>
+      </button>
+    </div>
 
     <button
       type="button"
@@ -46,21 +61,26 @@
           [class.active]="activeSection() === link.target"
           (click)="navigateTo(link.target)"
         >
-          <span class="mobile-link-index"> 0{{ i + 1 }} </span>
-          <span>{{ link.label }}</span>
+          <span class="mobile-link-index">0{{ i + 1 }}</span>
+          <span>{{ link.key | translate }}</span>
           <span class="mobile-link-arrow">↗</span>
         </button>
       }
 
-      <button type="button" class="mobile-link" routerLink="/contact-us">
-        <span class="mobile-link-index"> 06 </span>
-        <span>Contact Us</span>
+      <button type="button" class="mobile-link" routerLink="/contact-us" (click)="closeMenu()">
+        <span class="mobile-link-index">06</span>
+        <span>{{ 'NAV.CONTACT' | translate }}</span>
         <span class="mobile-link-arrow">↗</span>
+      </button>
+
+      <button type="button" class="mobile-language-switch" (click)="toggleLanguage()">
+        <span>{{ 'COMMON.CHANGE_LANGUAGE' | translate }}</span>
+        <span>{{ languageService.currentLanguage() === 'en' ? 'العربية' : 'English' }}</span>
       </button>
     </nav>
 
     <div class="mobile-menu-bottom">
-      <span>WE CREATE THE MOMENT.</span>
+      <span>{{ 'FOOTER.TAGLINE' | translate }}</span>
       <span>© MOVEX PRODUCTIONS</span>
     </div>
   </div>

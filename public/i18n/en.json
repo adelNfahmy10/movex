@@ -1,0 +1,507 @@
+{
+  "NAV": {
+    "HOME": "Home",
+    "ABOUT": "About",
+    "SERVICES": "Services",
+    "OUR_WORK": "Our Work",
+    "FAQS": "FAQs",
+    "CONTACT": "Contact Us",
+    "LETS_TALK": "LET'S TALK"
+  },
+  "COMMON": {
+    "CHANGE_LANGUAGE": "CHANGE LANGUAGE"
+  },
+  "FOOTER": {
+    "TAGLINE": "WE CREATE THE MOMENT."
+  },
+
+  "HERO": {
+    "KICKER": "EGYPTIAN EVENT PRODUCTION",
+    "TITLE_LINE_1": "WE CREATE",
+    "TITLE_LINE_2_PREFIX": "THE",
+    "TITLE_LINE_2_HIGHLIGHT": "MOMENT.",
+    "DESCRIPTION": "From the first spark of an idea to the final standing ovation. We turn ambitious visions into extraordinary experiences.",
+    "DISCOVER": "DISCOVER MOVEX",
+    "CREATE_TOGETHER": "LET'S CREATE TOGETHER",
+    "ART_LABEL": "CREATIVE ENERGY",
+    "BOTTOM_TAGLINE": "IDEA. CREATION. EXECUTION.",
+    "SCROLL": "SCROLL TO EXPLORE",
+    "LOCATION": "BASED IN EGYPT",
+    "BOTTOM_PROMISE": "BUILT FOR THE MOMENT"
+  },
+
+  "SERVICES": {
+    "EYEBROW": "WHAT WE DO",
+    "INDEX": "03 / OUR EXPERTISE",
+    "TITLE_LINE_1": "WE BUILD",
+    "TITLE_LINE_2": "THE EXPERIENCE.",
+    "DESCRIPTION": "From the first creative spark to the final spotlight, we bring every element together to create something worth remembering.",
+    "CARDS": {
+      "CORPORATE": {
+        "IMAGE_ALT": "Professional speaker presenting at a corporate conference",
+        "CATEGORY": "BUSINESS & CONNECTION",
+        "KICKER": "WHERE IDEAS COME TOGETHER",
+        "TITLE_LINE_1": "Corporate",
+        "TITLE_LINE_2": "Events.",
+        "DESCRIPTION": "Professional environments that connect people, communicate ideas, and bring business visions to life.",
+        "TAGS": ["Conferences", "Gala Dinners", "Corporate Meetings"]
+      },
+      "LAUNCH": {
+        "IMAGE_ALT": "Dramatic event stage prepared for a special presentation",
+        "CATEGORY": "MAKE AN IMPACT",
+        "KICKER": "THE BIG REVEAL",
+        "TITLE_LINE_1": "Product",
+        "TITLE_LINE_2": "Launches.",
+        "DESCRIPTION": "We create powerful launch experiences that introduce products, tell brand stories, and leave a lasting impression.",
+        "TAGS": ["Launch Concepts", "Brand Presentation"]
+      },
+      "ACTIVATION": {
+        "IMAGE_ALT": "Live audience enjoying an immersive event experience",
+        "CATEGORY": "BRANDS IN MOTION",
+        "KICKER": "BE MORE THAN A BRAND",
+        "TITLE_LINE_1": "Brand",
+        "TITLE_LINE_2": "Activations.",
+        "DESCRIPTION": "We bring brands closer to people through interactive experiences that invite audiences to engage, connect, and remember.",
+        "TAGS": ["Experiential Marketing", "Interactive Experiences", "Brand Engagement"]
+      },
+      "PRODUCTION": {
+        "IMAGE_ALT": "Professional event production and stage lighting setup",
+        "CATEGORY": "BEHIND EVERY MOMENT",
+        "KICKER": "FROM PLAN TO PERFORMANCE",
+        "TITLE_LINE_1": "Event",
+        "TITLE_LINE_2": "Production.",
+        "DESCRIPTION": "The technical expertise, production systems, and on-ground coordination that make every experience happen.",
+        "TAGS": ["Technical Production", "Stage & Lighting", "Event Management"]
+      },
+      "GRADUATION": {
+        "IMAGE_ALT": "Live event stage with a large audience",
+        "CATEGORY": "MILESTONE MOMENTS",
+        "KICKER": "A MOMENT TO REMEMBER",
+        "TITLE_LINE_1": "Graduation",
+        "TITLE_LINE_2": "Ceremonies.",
+        "DESCRIPTION": "We turn years of hard work into unforgettable celebrations, with every detail designed to make the moment special.",
+        "TAGS": ["Stage Design", "Show Production", "Guest Experience"]
+      }
+    },
+    "BOTTOM": {
+      "LABEL": "HAVE AN IDEA IN MIND?",
+      "CTA": "LET'S MAKE IT HAPPEN",
+      "NOTE": "ONE TEAM. EVERY DETAIL. ONE EXPERIENCE."
+    }
+  },
+
+  "WORK": {
+    "HEADER": {
+      "EYEBROW": "SELECTED PROJECTS",
+      "INDEX": "04 / THE PORTFOLIO",
+      "TITLE_LINE_1": "MOMENTS",
+      "TITLE_LINE_2": "WE MADE.",
+      "DESCRIPTION": "Every event tells a story. These are some of the moments we've had the privilege to create.",
+      "COUNT": "01 — 05 / SELECTED WORK"
+    },
+    "FILTERS": {
+      "ARIA_LABEL": "Filter projects",
+      "ITEMS": {
+        "All": "All",
+        "Corporate": "Corporate",
+        "Brand Activation": "Brand Activation",
+        "Special Events": "Special Events",
+        "Graduation": "Graduation"
+      }
+    },
+    "PROJECTS": {
+      "VIEW_PROJECT": "View",
+      "FEATURED": "FEATURED PROJECT",
+      "CONFERENCE": {
+        "TITLE": "Beyond The Conference",
+        "DESCRIPTION": "A professional gathering brought to life through thoughtful planning and production.",
+        "IMAGE_ALT": "Corporate conference with attendees and stage"
+      },
+      "BRAND": {
+        "TITLE": "The Brand Experience",
+        "DESCRIPTION": "An immersive brand experience built to connect people with a story.",
+        "IMAGE_ALT": "Audience experiencing a live branded event"
+      },
+      "NIGHT": {
+        "TITLE": "A Night To Remember",
+        "DESCRIPTION": "A carefully produced evening where atmosphere, entertainment, and details come together.",
+        "IMAGE_ALT": "Live concert stage illuminated with dramatic lights"
+      },
+      "GRADUATION": {
+        "TITLE": "The Graduation Experience",
+        "DESCRIPTION": "A celebration designed to turn years of achievement into a moment worth remembering.",
+        "IMAGE_ALT": "Large live event with a spectacular stage and audience"
+      },
+      "NEXT_CHAPTER": {
+        "TITLE": "The Next Chapter",
+        "DESCRIPTION": "A milestone celebration with a stage, production, and atmosphere made for the occasion.",
+        "IMAGE_ALT": "Live event audience enjoying a performance"
+      }
+    },
+    "LOCATIONS": {
+      "CAIRO": "Cairo, Egypt",
+      "GIZA": "Giza, Egypt",
+      "ALEXANDRIA": "Alexandria, Egypt"
+    },
+    "EMPTY": "More moments are on their way.",
+    "FOOTER": {
+      "LABEL": "YOUR STORY COULD BE NEXT",
+      "TITLE_LINE_1": "LET'S CREATE",
+      "TITLE_LINE_2": "YOUR MOMENT.",
+      "CTA": "START A PROJECT"
+    }
+  },
+
+  "ABOUT": {
+    "INTRO": {
+      "EYEBROW": "WHO WE ARE",
+      "INDEX": "02 / THE MOVEX STORY",
+      "TITLE_LINE_1": "WE MAKE",
+      "TITLE_LINE_2_PREFIX": "IT",
+      "TITLE_ACCENT": "MATTER.",
+      "DESCRIPTION_PREFIX": "An agency built to make",
+      "DESCRIPTION_HIGHLIGHT": "moments unforgettable.",
+      "YEAR": "EST. 2018"
+    },
+    "STORY": {
+      "EYEBROW": "01 — OUR STORY",
+      "TITLE_LINE_1": "More than events.",
+      "TITLE_LINE_2": "Experiences that stay.",
+      "PARAGRAPH_1": "Founded in 2018, MOVEX Productions is an Egyptian full-service event agency. We take events from the first spark of an idea all the way through to flawless execution on the day.",
+      "PARAGRAPH_2": "From graduation ceremonies that families remember for life to corporate conferences, product launches and brand activations, we handle concept, design, logistics and production under one roof.",
+      "SIGNATURE": "ONE TEAM. EVERY DETAIL. ONE EXPERIENCE."
+    },
+    "VISUAL": {
+      "BRAND": "MOVEX PRODUCTIONS",
+      "LOCATION": "CAIRO, EGYPT",
+      "LOGO_ALT": "MOVEX Productions logo",
+      "CAPTION": "MADE TO BE REMEMBERED",
+      "STEP_1": "IDEA",
+      "STEP_2": "DESIGN",
+      "STEP_3": "EXECUTION",
+      "SIDE_NOTE": "CREATING SINCE 2018"
+    },
+    "PURPOSE": {
+      "EYEBROW": "02 — WHAT WE BELIEVE",
+      "INTRO_PREFIX": "Every great experience starts with",
+      "INTRO_HIGHLIGHT": "a clear purpose.",
+      "VISION": {
+        "LABEL": "OUR VISION",
+        "TITLE_LINE_1": "See beyond",
+        "TITLE_LINE_2": "the moment.",
+        "DESCRIPTION": "To be the region's most trusted name in event production — where every detail is intentional and every moment lands."
+      },
+      "MISSION": {
+        "LABEL": "OUR MISSION",
+        "TITLE_LINE_1": "Ideas into",
+        "TITLE_LINE_2": "experiences.",
+        "DESCRIPTION": "To turn ideas into living experiences through creativity, precision and relentless execution."
+      }
+    },
+    "VALUES": {
+      "EYEBROW": "03 — WHAT DRIVES US",
+      "TITLE_LINE_1": "THE WAY",
+      "TITLE_LINE_2": "WE THINK.",
+      "DESCRIPTION": "The principles behind every decision, every detail, and every experience we create.",
+      "ITEMS": {
+        "CREATIVITY": {
+          "TITLE": "Creativity",
+          "HIGHLIGHT": "without limits.",
+          "DESCRIPTION": "We challenge the ordinary, explore new possibilities, and turn bold ideas into meaningful experiences."
+        },
+        "PRECISION": {
+          "TITLE": "Precision",
+          "HIGHLIGHT": "in every detail.",
+          "DESCRIPTION": "Great events are built on details. We plan carefully, coordinate intelligently, and execute with purpose."
+        },
+        "RELIABILITY": {
+          "TITLE": "Built on",
+          "HIGHLIGHT": "reliability.",
+          "DESCRIPTION": "We take ownership of every commitment, every timeline, and every responsibility."
+        },
+        "PEOPLE": {
+          "TITLE": "People",
+          "HIGHLIGHT": "at the center.",
+          "DESCRIPTION": "Behind every event is a story, a purpose, and an audience. We create experiences that bring people together."
+        }
+      }
+    },
+    "APPROACH": {
+      "EYEBROW": "04 — OUR APPROACH",
+      "TITLE_LINE_1": "FROM IDEA",
+      "TITLE_LINE_2": "TO REALITY.",
+      "DESCRIPTION": "A complete process. One dedicated team. Every stage handled with intention.",
+      "STEPS": {
+        "DISCOVER": {
+          "LABEL": "THE BEGINNING",
+          "TITLE": "Discover.",
+          "DESCRIPTION": "We listen, understand the vision, and define what success should look like."
+        },
+        "IMAGINE": {
+          "LABEL": "THE CONCEPT",
+          "TITLE": "Imagine.",
+          "DESCRIPTION": "We develop the concept, creative direction, and experience that bring the idea to life."
+        },
+        "PLAN": {
+          "LABEL": "THE STRATEGY",
+          "TITLE": "Plan.",
+          "DESCRIPTION": "We coordinate every element, from logistics and production to timing and technical requirements."
+        },
+        "PRODUCE": {
+          "LABEL": "THE EXECUTION",
+          "TITLE": "Produce.",
+          "DESCRIPTION": "We bring everything together on the ground, managing every detail to deliver a seamless experience."
+        },
+        "DELIVER": {
+          "LABEL": "THE RESULT",
+          "TITLE": "Deliver.",
+          "DESCRIPTION": "The doors open, the lights come on, and the moment becomes a memory."
+        }
+      }
+    },
+    "PROMISE": {
+      "EYEBROW": "05 — THE MOVEX PROMISE",
+      "TITLE_LINE_1": "WE DON'T JUST",
+      "TITLE_LINE_2": "CREATE EVENTS.",
+      "DESCRIPTION": "We create the moments people remember long after the lights go down.",
+      "SIGNATURE_LINE_1": "WE CREATE THE MOMENT.",
+      "SIGNATURE_LINE_2": "FROM IDEA TO EXECUTION."
+    }
+  },
+
+  "FAQ": {
+    "INTRO": {
+      "EYEBROW": "GOOD TO KNOW",
+      "INDEX": "05 / QUESTIONS & ANSWERS",
+      "TITLE_LINE_1": "GOT",
+      "TITLE_LINE_2": "QUESTIONS?",
+      "DESCRIPTION": "Everything you need to know before bringing your next big idea to life.",
+      "CONTACT_LABEL": "STILL HAVE QUESTIONS?",
+      "CONTACT_CTA": "LET'S TALK"
+    },
+    "QUESTIONS": {
+      "EVENT_TYPES": {
+        "QUESTION": "What types of events do you organize?",
+        "ANSWER": "We specialize in graduation ceremonies, corporate events, conferences, product launches, brand activations, and special celebrations. Every event is approached with a creative concept and a tailored production plan."
+      },
+      "FULL_SERVICE": {
+        "QUESTION": "Do you handle the entire event from start to finish?",
+        "ANSWER": "Absolutely. We manage the complete journey, from concept development and creative direction to design, planning, logistics, technical production, and on-ground execution."
+      },
+      "TIMELINE": {
+        "QUESTION": "How early should we contact MOVEX?",
+        "ANSWER": "The earlier, the better. Reaching out a few months in advance gives us enough time to develop the concept, coordinate suppliers, plan logistics, and deliver every detail properly. For urgent projects, contact us and we will explore the possibilities."
+      },
+      "BUDGET": {
+        "QUESTION": "Can you work with our budget?",
+        "ANSWER": "Yes. We work with different project scopes and budgets. Once we understand your vision and requirements, we can suggest a suitable production approach and prioritize what matters most."
+      },
+      "VENUE_EQUIPMENT": {
+        "QUESTION": "Do you provide venues and technical equipment?",
+        "ANSWER": "We can coordinate venue requirements and production elements, including staging, lighting, sound, screens, and other technical needs as part of the overall event plan."
+      },
+      "GET_STARTED": {
+        "QUESTION": "How do we get started?",
+        "ANSWER": "Simply get in touch through our contact section. Tell us a little about your event, your goals, and your expected timeline. Our team will take it from there and discuss the next steps with you."
+      }
+    },
+    "BOTTOM": {
+      "LABEL": "IDEA TO EXECUTION",
+      "TITLE_LINE_1": "THE RIGHT MOMENT",
+      "TITLE_LINE_2": "STARTS WITH THE RIGHT TEAM.",
+      "COPYRIGHT": "MOVEX PRODUCTIONS © 2026"
+    }
+  },
+
+  "FOOTER": {
+    "TOPLINE": {
+      "LEFT": "THE NEXT MOMENT STARTS HERE",
+      "RIGHT": "06 / LET'S CREATE SOMETHING"
+    },
+    "CTA": {
+      "EYEBROW": "HAVE A PROJECT IN MIND?",
+      "TITLE_LINE_1": "LET'S MAKE",
+      "TITLE_LINE_2": "IT MATTER",
+      "BUTTON": "START A CONVERSATION"
+    },
+    "BRAND": {
+      "ARIA_LABEL": "Back to top",
+      "LOGO_ALT": "MOVEX Productions",
+      "LINE_1": "We create the moment.",
+      "LINE_2": "From idea to execution."
+    },
+    "EXPLORE": {
+      "TITLE": "EXPLORE",
+      "ABOUT": "About Us",
+      "SERVICES": "Services",
+      "WORK": "Our Work",
+      "FAQS": "FAQs"
+    },
+    "CONTACT": {
+      "TITLE": "GET IN TOUCH",
+      "START_PROJECT": "Start a Project",
+      "CONTACT_US": "Contact Us"
+    },
+    "SOCIAL": {
+      "TITLE": "FOLLOW MOVEX",
+      "DESCRIPTION": "Follow our journey and discover the moments we create.",
+      "INSTAGRAM": "Instagram",
+      "FACEBOOK": "Facebook",
+      "TIKTOK": "TikTok",
+      "LINKEDIN": "LinkedIn",
+      "WHATSAPP": "WhatsApp",
+      "CALL": "Call us",
+      "EMAIL": "Email us"
+    },
+    "BOTTOM": {
+      "COPYRIGHT": "© {{year}} MOVEX PRODUCTIONS. ALL RIGHTS RESERVED.",
+      "TAGLINE": "MADE TO CREATE MOMENTS."
+    }
+  },
+
+  "CONTACT": {
+    "BRAND": {
+      "LOGO_ALT": "MOVEX Productions"
+    },
+    "HERO": {
+      "NAVIGATION": "Navigation",
+      "BACK_HOME": "BACK TO HOME",
+      "EYEBROW": "LET'S CREATE SOMETHING UNFORGETTABLE",
+      "TITLE": "LET'S TALK",
+      "BREADCRUMB": "Breadcrumb",
+      "HOME": "HOME",
+      "CONTACT_US": "CONTACT US",
+      "BOTTOM_BRAND": "MOVEX PRODUCTIONS",
+      "BOTTOM_TAGLINE": "FROM IDEA TO EXECUTION"
+    },
+    "FORM": {
+      "HEADING": {
+        "EYEBROW": "LET'S GET TO KNOW YOU",
+        "TITLE": "Project Inquiry",
+        "DESCRIPTION": "Tell us a little about the experience you're planning.",
+        "REQUIRED": "REQUIRED FIELDS"
+      },
+      "SUCCESS": {
+        "TITLE": "YOUR INQUIRY HAS BEEN RECEIVED.",
+        "DESCRIPTION": "Thank you for reaching out to MOVEX. Our team will review your project details and get back to you soon.",
+        "EDIT": "EDIT DETAILS"
+      },
+      "FIELDS": {
+        "FULL_NAME": {
+          "LABEL": "FULL NAME",
+          "PLACEHOLDER": "Your full name"
+        },
+        "EMAIL": {
+          "LABEL": "EMAIL ADDRESS",
+          "PLACEHOLDER": "name@example.com"
+        },
+        "PHONE": {
+          "LABEL": "PHONE NUMBER"
+        },
+        "COMPANY": {
+          "LABEL": "COMPANY / ORGANIZATION",
+          "PLACEHOLDER": "Company name (optional)"
+        },
+        "EVENT_TYPE": {
+          "LABEL": "EVENT TYPE",
+          "PLACEHOLDER": "Select event type"
+        },
+        "EVENT_DATE": {
+          "LABEL": "EXPECTED EVENT DATE"
+        },
+        "BUDGET": {
+          "LABEL": "ESTIMATED BUDGET",
+          "PLACEHOLDER": "Select your estimated budget"
+        },
+        "MESSAGE": {
+          "LABEL": "TELL US ABOUT YOUR IDEA",
+          "PLACEHOLDER": "Tell us about your event, your vision, or anything you have in mind..."
+        }
+      },
+      "PROJECT_DIVIDER": {
+        "LEFT": "ABOUT YOUR PROJECT",
+        "RIGHT": "02 / PROJECT DETAILS"
+      },
+      "EVENT_TYPES": {
+        "GRADUATION": "Graduation Ceremony",
+        "CORPORATE": "Corporate Event",
+        "CONFERENCE": "Conference",
+        "PRODUCT_LAUNCH": "Product Launch",
+        "BRAND_ACTIVATION": "Brand Activation",
+        "SPECIAL": "Special Event",
+        "OTHER": "Other"
+      },
+      "BUDGETS": {
+        "UNDER_50K": "Under 50,000 EGP",
+        "FROM_50K_TO_100K": "50,000 – 100,000 EGP",
+        "FROM_100K_TO_250K": "100,000 – 250,000 EGP",
+        "FROM_250K_TO_500K": "250,000 – 500,000 EGP",
+        "ABOVE_500K": "500,000+ EGP",
+        "NOT_DECIDED": "Not decided yet"
+      },
+      "VALIDATION": {
+        "NAME_REQUIRED": "Please enter your name.",
+        "NAME_MIN": "Name must be at least 3 characters.",
+        "NAME_MAX": "Name must not exceed 100 characters.",
+        "EMAIL_REQUIRED": "Email is required.",
+        "EMAIL_INVALID": "Enter a valid email address.",
+        "EMAIL_MAX": "Email address is too long.",
+        "PHONE_INVALID": "Please enter a valid phone number.",
+        "EVENT_TYPE_REQUIRED": "Please select an event type.",
+        "MESSAGE_REQUIRED": "Please tell us about your project.",
+        "MESSAGE_MIN": "Please write at least 15 characters.",
+        "MESSAGE_MAX": "Message must not exceed 1000 characters."
+      },
+      "MESSAGE_HINT": "THE MORE WE KNOW, THE BETTER WE CAN CREATE.",
+      "SUBMIT": {
+        "PROCESSING": "PROCESSING YOUR INQUIRY...",
+        "SUBMITTED": "INQUIRY SUBMITTED",
+        "DEFAULT": "SUBMIT YOUR INQUIRY"
+      },
+      "PRIVACY": "Your information will only be used to discuss your project."
+    },
+    "INTRO": {
+      "SECTION_INDEX": "01 / YOUR NEXT BIG MOMENT",
+      "BRAND_LABEL": "PRODUCTION & EVENT EXPERIENCE",
+      "TITLE_LINE_1": "TELL US",
+      "TITLE_LINE_2": "ABOUT IT",
+      "DESCRIPTION": "Whether you're planning a graduation ceremony, a corporate gathering, or a bold brand experience, we'd love to hear what you're imagining.",
+      "NOTE": "Share a few details about your project. Our team will take it from there.",
+      "EMAIL_LABEL": "EMAIL US",
+      "EMAIL_DESCRIPTION": "Let's talk about your next event.",
+      "LOCATION_LABEL": "BASED IN",
+      "LOCATION_DESCRIPTION": "Egypt · Available for projects everywhere.",
+      "SOCIAL_LABEL": "LET'S CONNECT",
+      "SIGNATURE": "GOOD IDEAS DESERVE GREAT EXECUTION."
+    },
+    "SOCIAL": {
+      "INSTAGRAM": "Instagram",
+      "FACEBOOK": "Facebook",
+      "WHATSAPP": "WhatsApp",
+      "CALL": "Call us",
+      "EMAIL": "Email us",
+      "TIKTOK": "TikTok",
+      "LINKEDIN": "LinkedIn"
+    },
+    "ALERTS": {
+      "COMMON": {
+        "CONFIRM": "Got it"
+      },
+      "VALIDATION": {
+        "TITLE": "Incomplete Information",
+        "MESSAGE": "Please check the required fields and make sure all information is valid."
+      },
+      "SUCCESS": {
+        "TITLE": "Inquiry Submitted!",
+        "MESSAGE": "Thank you for contacting MOVEX. Your inquiry has been received successfully. Our team will get back to you soon.",
+        "CONFIRM": "Perfect!"
+      },
+      "ERROR": {
+        "SAVED_TITLE": "Inquiry Saved - Email Pending",
+        "SAVED_MESSAGE": "Your inquiry was saved successfully, but the notification email could not be sent. Please contact our team if your request is urgent.",
+        "FAILED_TITLE": "Submission Failed",
+        "FAILED_MESSAGE": "We could not save your inquiry. Please try again."
+      }
+    }
+  }
+}

@@ -1,19 +1,23 @@
 import { AfterViewInit, Component, OnDestroy, PLATFORM_ID, inject } from '@angular/core';
+
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
   templateUrl: './footer.html',
   styleUrl: './footer.scss',
-  imports: [RouterLink],
+  imports: [RouterLink, TranslatePipe],
 })
 export class Footer implements AfterViewInit, OnDestroy {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly isBrowser = isPlatformBrowser(this.platformId);
 
   private gsapContext?: { revert: () => void };
+
+  readonly currentYear = new Date().getFullYear();
 
   async ngAfterViewInit(): Promise<void> {
     if (!this.isBrowser) return;
@@ -33,7 +37,6 @@ export class Footer implements AfterViewInit, OnDestroy {
         const mainContent = root.querySelector('.footer-main-content');
         const bottomContent = root.querySelector('.footer-bottom');
 
-        // No scroll available: show footer immediately.
         const hasScrollableContent =
           document.documentElement.scrollHeight > window.innerHeight + 10;
 
@@ -121,6 +124,4 @@ export class Footer implements AfterViewInit, OnDestroy {
       block: 'start',
     });
   }
-
-  readonly currentYear = new Date().getFullYear();
 }

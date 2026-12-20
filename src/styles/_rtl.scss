@@ -1,0 +1,182 @@
+/* =========================================
+   MOVEX — GLOBAL RTL SYSTEM
+========================================= */
+
+/* Direction */
+html {
+  direction: ltr;
+}
+
+html[dir='rtl'] {
+  direction: rtl;
+}
+
+body {
+  direction: inherit;
+  text-align: start;
+}
+
+/* =========================================
+   ARABIC TYPOGRAPHY
+========================================= */
+
+html[lang='ar'] {
+  --font-primary: 'Argentum Sans', 'Tahoma', 'Arial', sans-serif;
+}
+
+html[lang='ar'] body {
+  letter-spacing: 0;
+}
+
+html[lang='ar'] {
+  .movex-eyebrow {
+    letter-spacing: 0;
+  }
+
+  .movex-heading {
+    letter-spacing: 0;
+    line-height: 1.2;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    letter-spacing: 0;
+  }
+}
+
+/* =========================================
+   GLOBAL TEXT ALIGNMENT
+========================================= */
+
+html[dir='rtl'] {
+  .text-start {
+    text-align: right !important;
+  }
+
+  .text-end {
+    text-align: left !important;
+  }
+
+  .text-left {
+    text-align: right !important;
+  }
+
+  .text-right {
+    text-align: left !important;
+  }
+}
+
+/* =========================================
+   GLOBAL FORM ELEMENTS
+========================================= */
+
+input,
+textarea,
+select {
+  text-align: start;
+}
+
+html[dir='rtl'] {
+  input,
+  textarea,
+  select {
+    direction: rtl;
+  }
+
+  input[type='email'],
+  input[type='url'],
+  input[type='tel'],
+  input[type='number'] {
+    direction: ltr;
+    text-align: right;
+  }
+
+  input[type='checkbox'],
+  input[type='radio'] {
+    direction: ltr;
+  }
+}
+
+/* =========================================
+   BOOTSTRAP COMPATIBILITY
+========================================= */
+
+html[dir='rtl'] {
+  .dropdown-menu {
+    text-align: right;
+  }
+
+  .form-check {
+    padding-right: 1.5em;
+    padding-left: 0;
+  }
+
+  .form-check .form-check-input {
+    float: right;
+    margin-right: -1.5em;
+    margin-left: 0;
+  }
+}
+
+/* =========================================
+   SWEETALERT RTL
+========================================= */
+
+html[dir='rtl'] {
+  .swal2-popup.movex-swal {
+    direction: rtl;
+    text-align: center;
+
+    .swal2-close {
+      right: auto;
+      left: 17px;
+    }
+
+    .swal2-html-container {
+      direction: rtl;
+    }
+
+    .swal2-input,
+    .swal2-textarea,
+    .swal2-select {
+      direction: rtl;
+      text-align: right;
+    }
+  }
+}
+
+/* =========================================
+   GLOBAL LAYOUT HELPERS
+========================================= */
+
+html[dir='rtl'] {
+  .movex-container {
+    direction: rtl;
+  }
+
+  [data-direction='ltr'] {
+    direction: ltr !important;
+  }
+
+  [data-direction='rtl'] {
+    direction: rtl !important;
+  }
+
+  [data-no-rtl] {
+    direction: ltr !important;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html[dir='rtl'] *,
+  html[dir='rtl'] *::before,
+  html[dir='rtl'] *::after {
+    scroll-behavior: auto;
+  }
+}

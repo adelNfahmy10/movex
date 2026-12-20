@@ -1,5 +1,5 @@
 <main class="contact-page">
-  <!-- ==================== HERO ==================== -->
+  <!-- HERO -->
   <section class="contact-hero">
     <video
       #contactVideo
@@ -17,74 +17,70 @@
     <div class="contact-hero-overlay"></div>
 
     <div class="contact-container contact-hero-inner">
-      <!-- BACK BUTTON -->
-      <nav class="contact-breadcrumb" aria-label="Navigation">
+      <nav class="contact-breadcrumb" [attr.aria-label]="'CONTACT.HERO.NAVIGATION' | translate">
         <a routerLink="/" class="back-button">
           <i class="fa-solid fa-arrow-left"></i>
-          <span>BACK TO HOME</span>
+          <span>{{ 'CONTACT.HERO.BACK_HOME' | translate }}</span>
         </a>
       </nav>
 
-      <!-- HERO LOGO -->
       <div class="contact-hero-brand">
         <img
           class="cr"
           routerLink="/"
           src="assets/logos/Logo-navbar-white-movex.png"
-          alt="MOVEX Productions"
+          [attr.alt]="'CONTACT.BRAND.LOGO_ALT' | translate"
         />
       </div>
 
-      <!-- CENTER CONTENT -->
       <div class="contact-hero-center">
         <span class="hero-eyebrow">
           <span></span>
-          LET'S CREATE SOMETHING UNFORGETTABLE
+          {{ 'CONTACT.HERO.EYEBROW' | translate }}
         </span>
 
-        <h1>LET'S TALK<span>.</span></h1>
+        <h1>{{ 'CONTACT.HERO.TITLE' | translate }}<span>.</span></h1>
 
-        <nav class="contact-breadcrumb" aria-label="Breadcrumb">
+        <nav class="contact-breadcrumb" [attr.aria-label]="'CONTACT.HERO.BREADCRUMB' | translate">
           <a routerLink="/">
             <i class="fa-solid fa-house"></i>
-            HOME
+            {{ 'CONTACT.HERO.HOME' | translate }}
           </a>
 
           <i class="fa-solid fa-chevron-right separator"></i>
 
-          <span>CONTACT US</span>
+          <span>{{ 'CONTACT.HERO.CONTACT_US' | translate }}</span>
         </nav>
       </div>
 
-      <!-- BOTTOM INFO -->
       <div class="contact-hero-bottom">
-        <span>MOVEX PRODUCTIONS</span>
-        <span>FROM IDEA TO EXECUTION</span>
+        <span>{{ 'CONTACT.HERO.BOTTOM_BRAND' | translate }}</span>
+        <span>{{ 'CONTACT.HERO.BOTTOM_TAGLINE' | translate }}</span>
       </div>
     </div>
   </section>
 
-  <!-- ==================== PROJECT INQUIRY ==================== -->
+  <!-- PROJECT INQUIRY -->
   <section class="contact-inquiry" id="project-inquiry">
     <div class="contact-container">
       <div class="inquiry-layout">
-        <!-- RIGHT FORM -->
+        <!-- FORM -->
         <div class="inquiry-form-wrapper">
           <div class="form-heading">
             <div class="form-heading-title">
               <span class="form-step">
                 <span class="step-indicator"></span>
-                LET'S GET TO KNOW YOU
+                {{ 'CONTACT.FORM.HEADING.EYEBROW' | translate }}
               </span>
 
-              <h3>Project Inquiry</h3>
+              <h3>{{ 'CONTACT.FORM.HEADING.TITLE' | translate }}</h3>
 
-              <p>Tell us a little about the experience you're planning.</p>
+              <p>{{ 'CONTACT.FORM.HEADING.DESCRIPTION' | translate }}</p>
             </div>
 
             <span class="form-required">
               <i class="fa-solid fa-asterisk"></i>
-              REQUIRED FIELDS
+              {{ 'CONTACT.FORM.HEADING.REQUIRED' | translate }}
             </span>
           </div>
 
@@ -96,15 +92,14 @@
               </span>
 
               <div>
-                <strong>YOUR INQUIRY HAS BEEN RECEIVED.</strong>
+                <strong>{{ 'CONTACT.FORM.SUCCESS.TITLE' | translate }}</strong>
 
-                <p>
-                  Thank you for reaching out to MOVEX. Our team will review your project details and
-                  get back to you soon.
-                </p>
+                <p>{{ 'CONTACT.FORM.SUCCESS.DESCRIPTION' | translate }}</p>
               </div>
 
-              <button type="button" (click)="resetForm()">EDIT DETAILS</button>
+              <button type="button" (click)="resetForm()">
+                {{ 'CONTACT.FORM.SUCCESS.EDIT' | translate }}
+              </button>
             </div>
           }
 
@@ -116,14 +111,14 @@
               <div class="form-field">
                 <label for="fullName">
                   <i class="fa-regular fa-user"></i>
-                  FULL NAME <span>*</span>
+                  {{ 'CONTACT.FORM.FIELDS.FULL_NAME.LABEL' | translate }} <span>*</span>
                 </label>
 
                 <input
                   id="fullName"
                   type="text"
                   formControlName="fullName"
-                  placeholder="Your full name"
+                  [placeholder]="'CONTACT.FORM.FIELDS.FULL_NAME.PLACEHOLDER' | translate"
                   autocomplete="name"
                   maxlength="100"
                   required
@@ -137,11 +132,11 @@
                 @if (f.fullName.touched && f.fullName.invalid) {
                   <small id="fullName-error">
                     @if (f.fullName.hasError('required')) {
-                      Please enter your name.
+                      {{ 'CONTACT.FORM.VALIDATION.NAME_REQUIRED' | translate }}
                     } @else if (f.fullName.hasError('minlength')) {
-                      Name must be at least 3 characters.
+                      {{ 'CONTACT.FORM.VALIDATION.NAME_MIN' | translate }}
                     } @else {
-                      Name must not exceed 100 characters.
+                      {{ 'CONTACT.FORM.VALIDATION.NAME_MAX' | translate }}
                     }
                   </small>
                 }
@@ -151,14 +146,14 @@
               <div class="form-field">
                 <label for="email">
                   <i class="fa-regular fa-envelope"></i>
-                  EMAIL ADDRESS <span>*</span>
+                  {{ 'CONTACT.FORM.FIELDS.EMAIL.LABEL' | translate }} <span>*</span>
                 </label>
 
                 <input
                   id="email"
                   type="email"
                   formControlName="email"
-                  placeholder="name@example.com"
+                  [placeholder]="'CONTACT.FORM.FIELDS.EMAIL.PLACEHOLDER' | translate"
                   autocomplete="email"
                   maxlength="150"
                   required
@@ -172,11 +167,11 @@
                 @if (f.email.touched && f.email.invalid) {
                   <small id="email-error">
                     @if (f.email.hasError('required')) {
-                      Email is required.
+                      {{ 'CONTACT.FORM.VALIDATION.EMAIL_REQUIRED' | translate }}
                     } @else if (f.email.hasError('email')) {
-                      Enter a valid email address.
+                      {{ 'CONTACT.FORM.VALIDATION.EMAIL_INVALID' | translate }}
                     } @else {
-                      Email address is too long.
+                      {{ 'CONTACT.FORM.VALIDATION.EMAIL_MAX' | translate }}
                     }
                   </small>
                 }
@@ -188,7 +183,7 @@
               <div class="form-field">
                 <label for="phone">
                   <i class="fa-solid fa-phone"></i>
-                  PHONE NUMBER <span>*</span>
+                  {{ 'CONTACT.FORM.FIELDS.PHONE.LABEL' | translate }} <span>*</span>
                 </label>
 
                 <input
@@ -207,21 +202,23 @@
                 />
 
                 @if (f.phone.touched && f.phone.invalid) {
-                  <small id="phone-error"> Please enter a valid phone number. </small>
+                  <small id="phone-error">
+                    {{ 'CONTACT.FORM.VALIDATION.PHONE_INVALID' | translate }}
+                  </small>
                 }
               </div>
 
               <div class="form-field">
                 <label for="company">
                   <i class="fa-regular fa-building"></i>
-                  COMPANY / ORGANIZATION
+                  {{ 'CONTACT.FORM.FIELDS.COMPANY.LABEL' | translate }}
                 </label>
 
                 <input
                   id="company"
                   type="text"
                   formControlName="company"
-                  placeholder="Company name (optional)"
+                  [placeholder]="'CONTACT.FORM.FIELDS.COMPANY.PLACEHOLDER' | translate"
                   autocomplete="organization"
                   maxlength="150"
                 />
@@ -230,8 +227,8 @@
 
             <!-- PROJECT DIVIDER -->
             <div class="form-divider">
-              <span>ABOUT YOUR PROJECT</span>
-              <span>02 / PROJECT DETAILS</span>
+              <span>{{ 'CONTACT.FORM.PROJECT_DIVIDER.LEFT' | translate }}</span>
+              <span>{{ 'CONTACT.FORM.PROJECT_DIVIDER.RIGHT' | translate }}</span>
             </div>
 
             <!-- EVENT TYPE & DATE -->
@@ -239,7 +236,7 @@
               <div class="form-field">
                 <label for="eventType">
                   <i class="fa-solid fa-calendar-check"></i>
-                  EVENT TYPE <span>*</span>
+                  {{ 'CONTACT.FORM.FIELDS.EVENT_TYPE.LABEL' | translate }} <span>*</span>
                 </label>
 
                 <select
@@ -252,24 +249,28 @@
                     f.eventType.touched && f.eventType.invalid ? 'eventType-error' : null
                   "
                 >
-                  <option value="" disabled>Select event type</option>
+                  <option value="" disabled>
+                    {{ 'CONTACT.FORM.FIELDS.EVENT_TYPE.PLACEHOLDER' | translate }}
+                  </option>
 
-                  @for (type of eventTypes; track type) {
-                    <option [value]="type">
-                      {{ type }}
+                  @for (type of eventTypes; track type.value) {
+                    <option [value]="type.value">
+                      {{ type.key | translate }}
                     </option>
                   }
                 </select>
 
                 @if (f.eventType.touched && f.eventType.invalid) {
-                  <small id="eventType-error"> Please select an event type. </small>
+                  <small id="eventType-error">
+                    {{ 'CONTACT.FORM.VALIDATION.EVENT_TYPE_REQUIRED' | translate }}
+                  </small>
                 }
               </div>
 
               <div class="form-field">
                 <label for="eventDate">
                   <i class="fa-regular fa-calendar-days"></i>
-                  EXPECTED EVENT DATE
+                  {{ 'CONTACT.FORM.FIELDS.EVENT_DATE.LABEL' | translate }}
                 </label>
 
                 <input id="eventDate" type="date" formControlName="eventDate" />
@@ -280,15 +281,17 @@
             <div class="form-field full-field">
               <label for="budget">
                 <i class="fa-solid fa-wallet"></i>
-                ESTIMATED BUDGET
+                {{ 'CONTACT.FORM.FIELDS.BUDGET.LABEL' | translate }}
               </label>
 
               <select id="budget" formControlName="budget">
-                <option value="">Select your estimated budget</option>
+                <option value="">
+                  {{ 'CONTACT.FORM.FIELDS.BUDGET.PLACEHOLDER' | translate }}
+                </option>
 
-                @for (budget of budgetRanges; track budget) {
-                  <option [value]="budget">
-                    {{ budget }}
+                @for (budget of budgetRanges; track budget.value) {
+                  <option [value]="budget.value">
+                    {{ budget.key | translate }}
                   </option>
                 }
               </select>
@@ -298,7 +301,7 @@
             <div class="form-field full-field">
               <label for="message">
                 <i class="fa-regular fa-message"></i>
-                TELL US ABOUT YOUR IDEA <span>*</span>
+                {{ 'CONTACT.FORM.FIELDS.MESSAGE.LABEL' | translate }} <span>*</span>
               </label>
 
               <textarea
@@ -306,7 +309,7 @@
                 formControlName="message"
                 rows="5"
                 maxlength="1000"
-                placeholder="Tell us about your event, your vision, or anything you have in mind..."
+                [placeholder]="'CONTACT.FORM.FIELDS.MESSAGE.PLACEHOLDER' | translate"
                 required
                 [class.invalid]="f.message.touched && f.message.invalid"
                 [attr.aria-invalid]="f.message.touched && f.message.invalid"
@@ -319,15 +322,15 @@
                 @if (f.message.touched && f.message.invalid) {
                   <small id="message-error">
                     @if (f.message.hasError('required')) {
-                      Please tell us about your project.
+                      {{ 'CONTACT.FORM.VALIDATION.MESSAGE_REQUIRED' | translate }}
                     } @else if (f.message.hasError('minlength')) {
-                      Please write at least 15 characters.
+                      {{ 'CONTACT.FORM.VALIDATION.MESSAGE_MIN' | translate }}
                     } @else {
-                      Message must not exceed 1000 characters.
+                      {{ 'CONTACT.FORM.VALIDATION.MESSAGE_MAX' | translate }}
                     }
                   </small>
                 } @else {
-                  <span> THE MORE WE KNOW, THE BETTER WE CAN CREATE. </span>
+                  <span>{{ 'CONTACT.FORM.MESSAGE_HINT' | translate }}</span>
                 }
 
                 <span>{{ f.message.value.length }} / 1000</span>
@@ -338,11 +341,11 @@
             <button class="submit-inquiry" type="submit" [disabled]="submitted() || isSubmitting()">
               <span>
                 @if (isSubmitting()) {
-                  PROCESSING YOUR INQUIRY...
+                  {{ 'CONTACT.FORM.SUBMIT.PROCESSING' | translate }}
                 } @else if (submitted()) {
-                  INQUIRY SUBMITTED
+                  {{ 'CONTACT.FORM.SUBMIT.SUBMITTED' | translate }}
                 } @else {
-                  SUBMIT YOUR INQUIRY
+                  {{ 'CONTACT.FORM.SUBMIT.DEFAULT' | translate }}
                 }
               </span>
 
@@ -359,36 +362,42 @@
 
             <p class="form-privacy">
               <i class="fa-solid fa-lock"></i>
-              Your information will only be used to discuss your project.
+              {{ 'CONTACT.FORM.PRIVACY' | translate }}
             </p>
           </form>
         </div>
 
-        <!-- LEFT INTRO -->
+        <!-- INTRO -->
         <div class="inquiry-intro">
           <div class="intro-top">
-            <span class="section-index"> 01 / YOUR NEXT BIG MOMENT </span>
+            <span class="section-index">
+              {{ 'CONTACT.INTRO.SECTION_INDEX' | translate }}
+            </span>
 
             <span class="intro-icon">
               <i class="fa-solid fa-lightbulb"></i>
             </span>
           </div>
 
-          <!-- MOVEX BRAND -->
           <div class="inquiry-brand">
-            <img src="assets/logos/Logo-navbar-white-movex.png" alt="MOVEX Productions" />
+            <img
+              src="assets/logos/Logo-navbar-white-movex.png"
+              [attr.alt]="'CONTACT.BRAND.LOGO_ALT' | translate"
+            />
 
-            <span>PRODUCTION & EVENT EXPERIENCE</span>
+            <span>{{ 'CONTACT.INTRO.BRAND_LABEL' | translate }}</span>
           </div>
 
           <h2>
-            TELL US
-            <span>ABOUT IT<span class="yellow-dot">.</span></span>
+            {{ 'CONTACT.INTRO.TITLE_LINE_1' | translate }}
+            <span>
+              {{ 'CONTACT.INTRO.TITLE_LINE_2' | translate }}
+              <span class="yellow-dot">.</span>
+            </span>
           </h2>
 
           <p class="inquiry-description">
-            Whether you're planning a graduation ceremony, a corporate gathering, or a bold brand
-            experience, we'd love to hear what you're imagining.
+            {{ 'CONTACT.INTRO.DESCRIPTION' | translate }}
           </p>
 
           <div class="inquiry-note">
@@ -396,7 +405,7 @@
               <i class="fa-solid fa-wand-magic-sparkles"></i>
             </span>
 
-            <p>Share a few details about your project. Our team will take it from there.</p>
+            <p>{{ 'CONTACT.INTRO.NOTE' | translate }}</p>
           </div>
 
           <!-- CONTACT DETAILS -->
@@ -407,8 +416,8 @@
               </span>
 
               <div>
-                <small>EMAIL US</small>
-                <span>Let's talk about your next event.</span>
+                <small>{{ 'CONTACT.INTRO.EMAIL_LABEL' | translate }}</small>
+                <span>{{ 'CONTACT.INTRO.EMAIL_DESCRIPTION' | translate }}</span>
               </div>
             </div>
 
@@ -418,22 +427,24 @@
               </span>
 
               <div>
-                <small>BASED IN</small>
-                <span>Egypt · Available for projects everywhere.</span>
+                <small>{{ 'CONTACT.INTRO.LOCATION_LABEL' | translate }}</small>
+                <span>{{ 'CONTACT.INTRO.LOCATION_DESCRIPTION' | translate }}</span>
               </div>
             </div>
           </div>
 
-          <!-- SOCIAL & CONTACT LINKS -->
+          <!-- SOCIAL -->
           <div class="inquiry-socials">
-            <span class="socials-label">LET'S CONNECT</span>
+            <span class="socials-label">
+              {{ 'CONTACT.INTRO.SOCIAL_LABEL' | translate }}
+            </span>
 
             <div class="socials-list">
               <a
                 href="https://www.instagram.com/movexproductions?evlk=d2s4eHNwbjNpamlp"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Instagram"
+                [attr.aria-label]="'CONTACT.SOCIAL.INSTAGRAM' | translate"
               >
                 <i class="fa-brands fa-instagram"></i>
               </a>
@@ -442,7 +453,7 @@
                 href="https://www.facebook.com/share/19ri75AUvC/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Facebook"
+                [attr.aria-label]="'CONTACT.SOCIAL.FACEBOOK' | translate"
               >
                 <i class="fa-brands fa-facebook-f"></i>
               </a>
@@ -451,16 +462,19 @@
                 href="https://wa.me/201145278000"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="WhatsApp"
+                [attr.aria-label]="'CONTACT.SOCIAL.WHATSAPP' | translate"
               >
                 <i class="fa-brands fa-whatsapp"></i>
               </a>
 
-              <a href="tel:+201145278000" aria-label="Call us">
+              <a href="tel:+201145278000" [attr.aria-label]="'CONTACT.SOCIAL.CALL' | translate">
                 <i class="fa-solid fa-phone"></i>
               </a>
 
-              <a href="mailto:info@movexproduction.com" aria-label="Email us">
+              <a
+                href="mailto:info@movexproduction.com"
+                [attr.aria-label]="'CONTACT.SOCIAL.EMAIL' | translate"
+              >
                 <i class="fa-regular fa-envelope"></i>
               </a>
 
@@ -468,7 +482,7 @@
                 href="https://www.tiktok.com/@YOUR_ACCOUNT"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="TikTok"
+                [attr.aria-label]="'CONTACT.SOCIAL.TIKTOK' | translate"
               >
                 <i class="fa-brands fa-tiktok"></i>
               </a>
@@ -477,44 +491,19 @@
                 href="https://www.linkedin.com/company/movex-productions/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="LinkedIn"
+                [attr.aria-label]="'CONTACT.SOCIAL.LINKEDIN' | translate"
               >
                 <i class="fa-brands fa-linkedin-in"></i>
               </a>
             </div>
           </div>
 
-          <!-- BRAND SIGNATURE -->
           <div class="inquiry-side-bottom">
-            <span>GOOD IDEAS DESERVE GREAT EXECUTION.</span>
+            <span>{{ 'CONTACT.INTRO.SIGNATURE' | translate }}</span>
             <span>MX / 2026</span>
           </div>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- ==================== CLOSING ==================== -->
-  <!--
-  <section class="contact-closing">
-    <div class="closing-glow"></div>
-
-    <div class="contact-container">
-      <span class="section-index">03 / THE NEXT MOMENT</span>
-
-      <h2>
-        FROM IDEA
-        <span>TO SOMETHING</span>
-        <span class="closing-highlight">
-          UNFORGETTABLE<span>.</span>
-        </span>
-      </h2>
-
-      <div class="closing-bottom">
-        <p>WE CREATE THE MOMENT. FROM IDEA TO EXECUTION.</p>
-        <span>MOVEX PRODUCTIONS © 2026</span>
-      </div>
-    </div>
-  </section>
-  -->
 </main>

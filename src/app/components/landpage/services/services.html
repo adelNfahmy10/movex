@@ -1,22 +1,19 @@
 <section class="services-section" id="services">
-  <!-- HEADER -->
   <div class="services-container">
+    <!-- HEADER -->
     <div class="services-heading">
       <div class="services-heading-top">
-        <span class="movex-eyebrow">WHAT WE DO</span>
-        <span class="services-index">03 / OUR EXPERTISE</span>
+        <span class="movex-eyebrow">{{ 'SERVICES.EYEBROW' | translate }}</span>
+        <span class="services-index">{{ 'SERVICES.INDEX' | translate }}</span>
       </div>
 
       <div class="services-title-wrap">
         <h2>
-          WE BUILD<br />
-          <span>THE EXPERIENCE.</span>
+          {{ 'SERVICES.TITLE_LINE_1' | translate }}<br />
+          <span>{{ 'SERVICES.TITLE_LINE_2' | translate }}</span>
         </h2>
 
-        <p>
-          From the first creative spark to the final spotlight, we bring every element together to
-          create something worth remembering.
-        </p>
+        <p>{{ 'SERVICES.DESCRIPTION' | translate }}</p>
       </div>
     </div>
 
@@ -28,7 +25,7 @@
           <img
             class="service-image"
             src="https://images.unsplash.com/photo-1762968274962-20c12e6e8ecd?auto=format&fit=crop&w=1400&q=85"
-            alt="Professional speaker presenting at a corporate conference"
+            [alt]="'SERVICES.CARDS.CORPORATE.IMAGE_ALT' | translate"
             loading="lazy"
           />
           <div class="service-image-overlay"></div>
@@ -36,20 +33,23 @@
 
         <div class="service-card-top">
           <span class="service-number">01</span>
-          <span class="service-category">BUSINESS & CONNECTION</span>
+          <span class="service-category">{{
+            'SERVICES.CARDS.CORPORATE.CATEGORY' | translate
+          }}</span>
         </div>
 
         <div class="service-card-content">
-          <span class="service-kicker">WHERE IDEAS COME TOGETHER</span>
-          <h3>Corporate<br /><span>Events.</span></h3>
-          <p>
-            Professional environments that connect people, communicate ideas, and bring business
-            visions to life.
-          </p>
+          <span class="service-kicker">{{ 'SERVICES.CARDS.CORPORATE.KICKER' | translate }}</span>
+          <h3>
+            {{ 'SERVICES.CARDS.CORPORATE.TITLE_LINE_1' | translate }}<br />
+            <span>{{ 'SERVICES.CARDS.CORPORATE.TITLE_LINE_2' | translate }}</span>
+          </h3>
+          <p>{{ 'SERVICES.CARDS.CORPORATE.DESCRIPTION' | translate }}</p>
+
           <div class="service-tags">
-            <span>Conferences</span>
-            <span>Gala Dinners</span>
-            <span>Corporate Meetings</span>
+            <span>{{ 'SERVICES.CARDS.CORPORATE.TAGS.0' | translate }}</span>
+            <span>{{ 'SERVICES.CARDS.CORPORATE.TAGS.1' | translate }}</span>
+            <span>{{ 'SERVICES.CARDS.CORPORATE.TAGS.2' | translate }}</span>
           </div>
         </div>
 
@@ -62,7 +62,7 @@
           <img
             class="service-image"
             src="https://images.unsplash.com/photo-1768396855390-0728fa9c21e1?auto=format&fit=crop&w=1400&q=85"
-            alt="Dramatic event stage prepared for a special presentation"
+            [alt]="'SERVICES.CARDS.LAUNCH.IMAGE_ALT' | translate"
             loading="lazy"
           />
           <div class="service-image-overlay"></div>
@@ -70,19 +70,20 @@
 
         <div class="service-card-top">
           <span class="service-number">02</span>
-          <span class="service-category">MAKE AN IMPACT</span>
+          <span class="service-category">{{ 'SERVICES.CARDS.LAUNCH.CATEGORY' | translate }}</span>
         </div>
 
         <div class="service-card-content">
-          <span class="service-kicker">THE BIG REVEAL</span>
-          <h3>Product<br /><span>Launches.</span></h3>
-          <p>
-            We create powerful launch experiences that introduce products, tell brand stories, and
-            leave a lasting impression.
-          </p>
+          <span class="service-kicker">{{ 'SERVICES.CARDS.LAUNCH.KICKER' | translate }}</span>
+          <h3>
+            {{ 'SERVICES.CARDS.LAUNCH.TITLE_LINE_1' | translate }}<br />
+            <span>{{ 'SERVICES.CARDS.LAUNCH.TITLE_LINE_2' | translate }}</span>
+          </h3>
+          <p>{{ 'SERVICES.CARDS.LAUNCH.DESCRIPTION' | translate }}</p>
+
           <div class="service-tags">
-            <span>Launch Concepts</span>
-            <span>Brand Presentation</span>
+            <span>{{ 'SERVICES.CARDS.LAUNCH.TAGS.0' | translate }}</span>
+            <span>{{ 'SERVICES.CARDS.LAUNCH.TAGS.1' | translate }}</span>
           </div>
         </div>
 
@@ -95,7 +96,7 @@
           <img
             class="service-image"
             src="https://images.unsplash.com/photo-1760092189903-dce3e898dacf?auto=format&fit=crop&w=1800&q=85"
-            alt="Live audience enjoying an immersive event experience"
+            [alt]="'SERVICES.CARDS.ACTIVATION.IMAGE_ALT' | translate"
             loading="lazy"
           />
           <div class="service-image-overlay"></div>
@@ -103,20 +104,23 @@
 
         <div class="service-card-top">
           <span class="service-number">03</span>
-          <span class="service-category">BRANDS IN MOTION</span>
+          <span class="service-category">{{
+            'SERVICES.CARDS.ACTIVATION.CATEGORY' | translate
+          }}</span>
         </div>
 
         <div class="service-card-content">
-          <span class="service-kicker">BE MORE THAN A BRAND</span>
-          <h3>Brand<br /><span>Activations.</span></h3>
-          <p>
-            We bring brands closer to people through interactive experiences that invite audiences
-            to engage, connect, and remember.
-          </p>
+          <span class="service-kicker">{{ 'SERVICES.CARDS.ACTIVATION.KICKER' | translate }}</span>
+          <h3>
+            {{ 'SERVICES.CARDS.ACTIVATION.TITLE_LINE_1' | translate }}<br />
+            <span>{{ 'SERVICES.CARDS.ACTIVATION.TITLE_LINE_2' | translate }}</span>
+          </h3>
+          <p>{{ 'SERVICES.CARDS.ACTIVATION.DESCRIPTION' | translate }}</p>
+
           <div class="service-tags">
-            <span>Experiential Marketing</span>
-            <span>Interactive Experiences</span>
-            <span>Brand Engagement</span>
+            <span>{{ 'SERVICES.CARDS.ACTIVATION.TAGS.0' | translate }}</span>
+            <span>{{ 'SERVICES.CARDS.ACTIVATION.TAGS.1' | translate }}</span>
+            <span>{{ 'SERVICES.CARDS.ACTIVATION.TAGS.2' | translate }}</span>
           </div>
         </div>
 
@@ -129,7 +133,7 @@
           <img
             class="service-image"
             src="https://images.unsplash.com/photo-1777671291459-111add7d4e72?auto=format&fit=crop&w=1800&q=85"
-            alt="Professional event production and stage lighting setup"
+            [alt]="'SERVICES.CARDS.PRODUCTION.IMAGE_ALT' | translate"
             loading="lazy"
           />
           <div class="service-image-overlay"></div>
@@ -137,20 +141,23 @@
 
         <div class="service-card-top">
           <span class="service-number">04</span>
-          <span class="service-category">BEHIND EVERY MOMENT</span>
+          <span class="service-category">{{
+            'SERVICES.CARDS.PRODUCTION.CATEGORY' | translate
+          }}</span>
         </div>
 
         <div class="service-card-content">
-          <span class="service-kicker">FROM PLAN TO PERFORMANCE</span>
-          <h3>Event <span>Production.</span></h3>
-          <p>
-            The technical expertise, production systems, and on-ground coordination that make every
-            experience happen.
-          </p>
+          <span class="service-kicker">{{ 'SERVICES.CARDS.PRODUCTION.KICKER' | translate }}</span>
+          <h3>
+            {{ 'SERVICES.CARDS.PRODUCTION.TITLE_LINE_1' | translate }}
+            <span>{{ 'SERVICES.CARDS.PRODUCTION.TITLE_LINE_2' | translate }}</span>
+          </h3>
+          <p>{{ 'SERVICES.CARDS.PRODUCTION.DESCRIPTION' | translate }}</p>
+
           <div class="service-tags">
-            <span>Technical Production</span>
-            <span>Stage & Lighting</span>
-            <span>Event Management</span>
+            <span>{{ 'SERVICES.CARDS.PRODUCTION.TAGS.0' | translate }}</span>
+            <span>{{ 'SERVICES.CARDS.PRODUCTION.TAGS.1' | translate }}</span>
+            <span>{{ 'SERVICES.CARDS.PRODUCTION.TAGS.2' | translate }}</span>
           </div>
         </div>
 
@@ -163,7 +170,7 @@
           <img
             class="service-image"
             src="https://images.unsplash.com/photo-1745792820182-bba49ed8a0a4?auto=format&fit=crop&w=1800&q=85"
-            alt="Live event stage with a large audience"
+            [alt]="'SERVICES.CARDS.GRADUATION.IMAGE_ALT' | translate"
             loading="lazy"
           />
           <div class="service-image-overlay"></div>
@@ -171,20 +178,23 @@
 
         <div class="service-card-top">
           <span class="service-number">05</span>
-          <span class="service-category">MILESTONE MOMENTS</span>
+          <span class="service-category">{{
+            'SERVICES.CARDS.GRADUATION.CATEGORY' | translate
+          }}</span>
         </div>
 
         <div class="service-card-content">
-          <span class="service-kicker">A MOMENT TO REMEMBER</span>
-          <h3>Graduation<br /><span>Ceremonies.</span></h3>
-          <p>
-            We turn years of hard work into unforgettable celebrations, with every detail designed
-            to make the moment special.
-          </p>
+          <span class="service-kicker">{{ 'SERVICES.CARDS.GRADUATION.KICKER' | translate }}</span>
+          <h3>
+            {{ 'SERVICES.CARDS.GRADUATION.TITLE_LINE_1' | translate }}<br />
+            <span>{{ 'SERVICES.CARDS.GRADUATION.TITLE_LINE_2' | translate }}</span>
+          </h3>
+          <p>{{ 'SERVICES.CARDS.GRADUATION.DESCRIPTION' | translate }}</p>
+
           <div class="service-tags">
-            <span>Stage Design</span>
-            <span>Show Production</span>
-            <span>Guest Experience</span>
+            <span>{{ 'SERVICES.CARDS.GRADUATION.TAGS.0' | translate }}</span>
+            <span>{{ 'SERVICES.CARDS.GRADUATION.TAGS.1' | translate }}</span>
+            <span>{{ 'SERVICES.CARDS.GRADUATION.TAGS.2' | translate }}</span>
           </div>
         </div>
 
@@ -194,14 +204,16 @@
 
     <!-- BOTTOM CTA -->
     <div class="services-bottom">
-      <span class="services-bottom-label">HAVE AN IDEA IN MIND?</span>
+      <span class="services-bottom-label">{{ 'SERVICES.BOTTOM.LABEL' | translate }}</span>
 
       <a href="#contact" class="services-cta">
-        LET'S MAKE IT HAPPEN
+        {{ 'SERVICES.BOTTOM.CTA' | translate }}
         <span>↗</span>
       </a>
 
-      <span class="services-bottom-note"> ONE TEAM. EVERY DETAIL. ONE EXPERIENCE. </span>
+      <span class="services-bottom-note">
+        {{ 'SERVICES.BOTTOM.NOTE' | translate }}
+      </span>
     </div>
   </div>
 </section>

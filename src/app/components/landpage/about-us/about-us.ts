@@ -9,9 +9,12 @@ import {
   inject,
 } from '@angular/core';
 
+import { TranslatePipe } from '@ngx-translate/core';
+
 @Component({
   selector: 'app-about-us',
   standalone: true,
+  imports: [TranslatePipe],
   templateUrl: './about-us.html',
   styleUrl: './about-us.scss',
 })
@@ -121,7 +124,7 @@ export class AboutUs implements AfterViewInit, OnDestroy {
         });
 
         // Approach timeline
-        const approachItems = gsap.utils.toArray<HTMLElement>('.approach-item');
+        const approachItems = gsap.utils.toArray<HTMLElement>('.approach-item', root);
 
         approachItems.forEach((item) => {
           gsap.from(item, {

@@ -9,9 +9,9 @@ import {
 } from '@angular/core';
 
 import { isPlatformBrowser } from '@angular/common';
-
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { catchError, map, switchMap, throwError } from 'rxjs';
 
@@ -20,7 +20,7 @@ import { ContactUsService } from '../../core/services/contact-us/contact-us-serv
 @Component({
   selector: 'app-contact-us',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, TranslatePipe],
   templateUrl: './contact-us.html',
   styleUrl: './contact-us.scss',
 })
@@ -28,6 +28,7 @@ export class ContactUs implements AfterViewInit {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly fb = inject(FormBuilder);
   private readonly contactUsService = inject(ContactUsService);
+  private readonly translate = inject(TranslateService);
 
   @ViewChild('contactVideo')
   private contactVideo?: ElementRef<HTMLVideoElement>;
@@ -38,23 +39,64 @@ export class ContactUs implements AfterViewInit {
   readonly isSubmitting = signal(false);
   readonly submitError = signal('');
 
+  // Keep the original values for Firebase.
   readonly eventTypes = [
-    'Graduation Ceremony',
-    'Corporate Event',
-    'Conference',
-    'Product Launch',
-    'Brand Activation',
-    'Special Event',
-    'Other',
+    {
+      value: 'Graduation Ceremony',
+      key: 'CONTACT.FORM.EVENT_TYPES.GRADUATION',
+    },
+    {
+      value: 'Corporate Event',
+      key: 'CONTACT.FORM.EVENT_TYPES.CORPORATE',
+    },
+    {
+      value: 'Conference',
+      key: 'CONTACT.FORM.EVENT_TYPES.CONFERENCE',
+    },
+    {
+      value: 'Product Launch',
+      key: 'CONTACT.FORM.EVENT_TYPES.PRODUCT_LAUNCH',
+    },
+    {
+      value: 'Brand Activation',
+      key: 'CONTACT.FORM.EVENT_TYPES.BRAND_ACTIVATION',
+    },
+    {
+      value: 'Special Event',
+      key: 'CONTACT.FORM.EVENT_TYPES.SPECIAL',
+    },
+    {
+      value: 'Other',
+      key: 'CONTACT.FORM.EVENT_TYPES.OTHER',
+    },
   ];
 
+  // Keep the original values for Firebase.
   readonly budgetRanges = [
-    'Under 50,000 EGP',
-    '50,000 – 100,000 EGP',
-    '100,000 – 250,000 EGP',
-    '250,000 – 500,000 EGP',
-    '500,000+ EGP',
-    'Not decided yet',
+    {
+      value: 'Under 50,000 EGP',
+      key: 'CONTACT.FORM.BUDGETS.UNDER_50K',
+    },
+    {
+      value: '50,000 – 100,000 EGP',
+      key: 'CONTACT.FORM.BUDGETS.FROM_50K_TO_100K',
+    },
+    {
+      value: '100,000 – 250,000 EGP',
+      key: 'CONTACT.FORM.BUDGETS.FROM_100K_TO_250K',
+    },
+    {
+      value: '250,000 – 500,000 EGP',
+      key: 'CONTACT.FORM.BUDGETS.FROM_250K_TO_500K',
+    },
+    {
+      value: '500,000+ EGP',
+      key: 'CONTACT.FORM.BUDGETS.ABOVE_500K',
+    },
+    {
+      value: 'Not decided yet',
+      key: 'CONTACT.FORM.BUDGETS.NOT_DECIDED',
+    },
   ];
 
   readonly inquiryForm = this.fb.nonNullable.group({
@@ -137,7 +179,6 @@ export class ContactUs implements AfterViewInit {
     console.log('🚀 Starting inquiry submission...');
 
     this.contactUsService
-      // STEP 1: Save inquiry in Firebase.
       .saveInquiry(data)
       .pipe(
         catchError((error) => {
@@ -150,7 +191,6 @@ export class ContactUs implements AfterViewInit {
           }));
         }),
 
-        // STEP 2: Only after saving successfully, send email.
         switchMap((documentId) => {
           console.log('✅ Inquiry saved in Firebase:', documentId);
 
@@ -219,9 +259,9 @@ export class ContactUs implements AfterViewInit {
 
     await Swal.fire({
       icon: 'warning',
-      title: 'Incomplete Information',
-      text: 'Please check the required fields and make sure all information is valid.',
-      confirmButtonText: 'Got it',
+      title: this.translate.instant('CONTACT.ALERTS.VALIDATION.TITLE'),
+      text: this.translate.instant('CONTACT.ALERTS.VALIDATION.MESSAGE'),
+      confirmButtonText: this.translate.instant('CONTACT.ALERTS.COMMON.CONFIRM'),
       customClass: { popup: 'movex-swal' },
       buttonsStyling: false,
       showCloseButton: true,
@@ -233,9 +273,9 @@ export class ContactUs implements AfterViewInit {
 
     await Swal.fire({
       icon: 'success',
-      title: 'Inquiry Submitted!',
-      text: 'Thank you for contacting MOVEX. Your inquiry has been received successfully. Our team will get back to you soon.',
-      confirmButtonText: 'Perfect!',
+      title: this.translate.instant('CONTACT.ALERTS.SUCCESS.TITLE'),
+      text: this.translate.instant('CONTACT.ALERTS.SUCCESS.MESSAGE'),
+      confirmButtonText: this.translate.instant('CONTACT.ALERTS.SUCCESS.CONFIRM'),
       customClass: { popup: 'movex-swal' },
       buttonsStyling: false,
       showCloseButton: true,
@@ -247,13 +287,16 @@ export class ContactUs implements AfterViewInit {
 
     await Swal.fire({
       icon: 'error',
-      title: inquirySaved ? 'Inquiry Saved - Email Pending' : 'Submission Failed',
 
-      text: inquirySaved
-        ? 'Your inquiry was saved successfully, but the notification email could not be sent. Please contact our team if your request is urgent.'
-        : 'We could not save your inquiry. Please try again.',
+      title: this.translate.instant(
+        inquirySaved ? 'CONTACT.ALERTS.ERROR.SAVED_TITLE' : 'CONTACT.ALERTS.ERROR.FAILED_TITLE',
+      ),
 
-      confirmButtonText: 'Got it',
+      text: this.translate.instant(
+        inquirySaved ? 'CONTACT.ALERTS.ERROR.SAVED_MESSAGE' : 'CONTACT.ALERTS.ERROR.FAILED_MESSAGE',
+      ),
+
+      confirmButtonText: this.translate.instant('CONTACT.ALERTS.COMMON.CONFIRM'),
       customClass: { popup: 'movex-swal' },
       buttonsStyling: false,
       showCloseButton: true,

@@ -1099,3 +1099,299 @@
     }
   }
 }
+
+/* =========================================
+   ARABIC / RTL
+========================================= */
+
+:host-context([dir='rtl']) {
+  .contact-page,
+  .contact-inquiry,
+  .contact-closing {
+    direction: rtl;
+  }
+
+  .section-index,
+  .hero-eyebrow,
+  .contact-hero-bottom,
+  .form-step,
+  .form-required,
+  .form-column-title,
+  .form-divider,
+  .textarea-footer,
+  .submit-inquiry,
+  .form-privacy,
+  .inquiry-side-bottom,
+  .socials-label {
+    letter-spacing: 0;
+  }
+
+  /* HERO */
+
+  .contact-hero-overlay {
+    background:
+      linear-gradient(
+        270deg,
+        rgba(9, 7, 13, 0.88) 0%,
+        rgba(9, 7, 13, 0.55) 50%,
+        rgba(9, 7, 13, 0.35) 100%
+      ),
+      linear-gradient(0deg, #09070d 0%, transparent 28%, rgba(9, 7, 13, 0.25) 100%);
+  }
+
+  .contact-hero-brand {
+    right: auto;
+    left: 0;
+
+    img {
+      object-position: left center;
+    }
+  }
+
+  .contact-breadcrumb {
+    direction: rtl;
+
+    .back-button i {
+      transform: rotate(180deg);
+    }
+
+    .separator {
+      transform: rotate(180deg);
+    }
+  }
+
+  .contact-hero-center h1 {
+    letter-spacing: 0;
+    line-height: 1.15;
+  }
+
+  /* INTRO */
+
+  .inquiry-intro {
+    align-items: flex-start;
+  }
+
+  .intro-top {
+    direction: rtl;
+  }
+
+  .inquiry-brand {
+    direction: rtl;
+
+    img {
+      object-position: right center;
+    }
+
+    span {
+      padding-left: 0;
+      padding-right: 18px;
+      border-left: 0;
+      border-right: 1px solid rgba(234, 207, 252, 0.25);
+      letter-spacing: 0;
+    }
+  }
+
+  .inquiry-intro h2 {
+    letter-spacing: 0;
+    line-height: 1.15;
+    text-align: right;
+  }
+
+  .inquiry-description,
+  .inquiry-note p {
+    text-align: right;
+  }
+
+  .inquiry-note,
+  .contact-detail {
+    direction: rtl;
+  }
+
+  .contact-detail div {
+    text-align: right;
+  }
+
+  .contact-detail small {
+    letter-spacing: 0;
+  }
+
+  .inquiry-side-bottom {
+    direction: rtl;
+  }
+
+  /* FORM HEADING */
+
+  .form-heading {
+    direction: rtl;
+  }
+
+  .form-heading-title {
+    text-align: right;
+
+    h3 {
+      letter-spacing: 0;
+    }
+  }
+
+  .form-step {
+    flex-direction: row-reverse;
+  }
+
+  .form-required {
+    flex-direction: row-reverse;
+  }
+
+  /* FORM FIELDS */
+
+  .form-row {
+    direction: rtl;
+  }
+
+  .form-field {
+    label {
+      direction: rtl;
+      letter-spacing: 0;
+    }
+
+    input,
+    select,
+    textarea {
+      direction: rtl;
+      text-align: right;
+    }
+
+    input[type='email'],
+    input[type='tel'],
+    input[type='date'] {
+      direction: ltr;
+      text-align: right;
+    }
+
+    select {
+      text-align-last: right;
+    }
+
+    textarea {
+      text-align: right;
+    }
+  }
+
+  .form-divider {
+    direction: rtl;
+  }
+
+  .textarea-footer {
+    direction: rtl;
+  }
+
+  .submit-inquiry {
+    direction: rtl;
+    text-align: right;
+
+    .submit-arrow {
+      transform: scaleX(-1);
+    }
+
+    &:hover:not(:disabled) {
+      .submit-arrow {
+        transform: scaleX(-1) translate(3px, -3px);
+      }
+    }
+  }
+
+  .form-privacy {
+    direction: rtl;
+  }
+
+  /* SUCCESS / ERROR STATUS */
+
+  .form-status {
+    direction: rtl;
+    text-align: right;
+
+    button {
+      margin-left: 0;
+      margin-right: auto;
+    }
+  }
+
+  /* SOCIAL */
+
+  .inquiry-socials {
+    direction: rtl;
+
+    .socials-label {
+      letter-spacing: 0;
+    }
+
+    .socials-list {
+      direction: rtl;
+    }
+  }
+
+  /* CLOSING */
+
+  .contact-closing h2 {
+    letter-spacing: 0;
+    line-height: 1.15;
+  }
+
+  .closing-bottom {
+    direction: rtl;
+  }
+
+  /* TABLET */
+
+  @media (max-width: 1000px) {
+    .inquiry-layout {
+      direction: rtl;
+    }
+  }
+
+  /* MOBILE */
+
+  @media (max-width: 700px) {
+    .contact-hero-brand {
+      left: 0;
+      right: auto;
+    }
+
+    .contact-hero-overlay {
+      background:
+        linear-gradient(270deg, rgba(9, 7, 13, 0.75), rgba(9, 7, 13, 0.4)),
+        linear-gradient(0deg, #09070d 0%, transparent 40%);
+    }
+
+    .inquiry-brand {
+      span {
+        padding-right: 14px;
+        padding-left: 0;
+      }
+    }
+  }
+
+  @media (max-width: 520px) {
+    .form-heading {
+      align-items: flex-start;
+    }
+
+    .form-divider {
+      align-items: flex-start;
+    }
+
+    .form-status {
+      button {
+        margin-left: 0;
+        margin-right: 43px;
+      }
+    }
+
+    .textarea-footer {
+      align-items: flex-start;
+    }
+
+    .closing-bottom {
+      align-items: flex-start;
+    }
+  }
+}

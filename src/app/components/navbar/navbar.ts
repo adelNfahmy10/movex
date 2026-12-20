@@ -1,9 +1,11 @@
 import { Component, HostListener, PLATFORM_ID, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { LanguageService } from '../../core/services/language/language-service';
 
 interface NavLink {
-  label: string;
+  key: string;
   target: string;
 }
 
@@ -12,22 +14,24 @@ interface NavLink {
   standalone: true,
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss',
-  imports: [RouterLink],
+  imports: [RouterLink, TranslatePipe],
 })
 export class Navbar {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly isBrowser = isPlatformBrowser(this.platformId);
+
+  readonly languageService = inject(LanguageService);
 
   readonly isScrolled = signal(false);
   readonly isMenuOpen = signal(false);
   readonly activeSection = signal('home');
 
   readonly links: NavLink[] = [
-    { label: 'Home', target: 'home' },
-    { label: 'About', target: 'about-us' },
-    { label: 'Services', target: 'services' },
-    { label: 'Our Work', target: 'our-work' },
-    { label: 'FAQs', target: 'faqs' },
+    { key: 'NAV.HOME', target: 'home' },
+    { key: 'NAV.ABOUT', target: 'about-us' },
+    { key: 'NAV.SERVICES', target: 'services' },
+    { key: 'NAV.OUR_WORK', target: 'our-work' },
+    { key: 'NAV.FAQS', target: 'faqs' },
   ];
 
   @HostListener('window:scroll')
@@ -44,6 +48,11 @@ export class Navbar {
 
   closeMenu(): void {
     this.isMenuOpen.set(false);
+  }
+
+  toggleLanguage(): void {
+    this.languageService.toggleLanguage();
+    this.closeMenu();
   }
 
   navigateTo(target: string): void {

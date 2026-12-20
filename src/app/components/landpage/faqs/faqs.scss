@@ -380,3 +380,88 @@
     transition: none !important;
   }
 }
+
+/* Arabic / RTL */
+
+:host-context([dir='rtl']) {
+  .faqs-intro h2 {
+    letter-spacing: 0;
+    line-height: 1.15;
+  }
+
+  .faqs-description {
+    text-align: right;
+  }
+
+  .faqs-contact {
+    align-items: flex-start;
+
+    > span {
+      letter-spacing: 0;
+    }
+
+    a {
+      flex-direction: row-reverse;
+      letter-spacing: 0;
+    }
+  }
+
+  .faqs-decoration {
+    right: auto;
+    left: 0;
+  }
+
+  .faq-question {
+    direction: rtl;
+    text-align: right;
+    grid-template-columns: 30px 1fr 35px;
+  }
+
+  .faq-number {
+    text-align: right;
+    letter-spacing: 0;
+  }
+
+  .faq-answer-inner p {
+    margin-inline-start: auto;
+    padding-inline: 50px 45px;
+    text-align: right;
+    transform: translateY(-8px);
+  }
+
+  .faq-item.is-open .faq-answer-inner p {
+    transform: translateY(0);
+  }
+
+  .faqs-bottom {
+    direction: rtl;
+
+    p {
+      text-align: center;
+      letter-spacing: 0;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .faqs-decoration {
+      left: 0;
+      right: auto;
+    }
+
+    .faq-question {
+      grid-template-columns: 27px 1fr 25px;
+    }
+
+    .faq-answer-inner p {
+      padding-inline: 35px 5px;
+    }
+
+    .faqs-bottom {
+      align-items: flex-start;
+
+      p {
+        text-align: right;
+      }
+    }
+  }
+}

@@ -11,18 +11,20 @@ import {
   signal,
 } from '@angular/core';
 
+import { TranslatePipe } from '@ngx-translate/core';
+
 type ProjectCategory = 'All' | 'Graduation' | 'Corporate' | 'Brand Activation' | 'Special Events';
 
 interface WorkProject {
   id: number;
   number: string;
-  title: string;
+  titleKey: string;
   category: Exclude<ProjectCategory, 'All'>;
-  description: string;
-  location: string;
+  descriptionKey: string;
+  locationKey: string;
   year: string;
   image: string;
-  imageAlt: string;
+  imageAltKey: string;
   featured?: boolean;
   link: string;
 }
@@ -30,6 +32,7 @@ interface WorkProject {
 @Component({
   selector: 'app-our-work',
   standalone: true,
+  imports: [TranslatePipe],
   templateUrl: './our-work.html',
   styleUrl: './our-work.scss',
 })
@@ -40,77 +43,81 @@ export class OurWork implements AfterViewInit, OnDestroy {
 
   readonly activeFilter = signal<ProjectCategory>('All');
 
+  readonly filters: ProjectCategory[] = [
+    'All',
+    'Corporate',
+    'Brand Activation',
+    'Special Events',
+    'Graduation',
+  ];
+
   // PROJECTS ORDER
   // Corporate → Brand Activation → Special Events → Graduation
   readonly projects: WorkProject[] = [
     {
       id: 2,
       number: '01',
-      title: 'Beyond The Conference',
+      titleKey: 'WORK.PROJECTS.CONFERENCE.TITLE',
       category: 'Corporate',
-      description:
-        'A professional gathering brought to life through thoughtful planning and production.',
-      location: 'Cairo, Egypt',
+      descriptionKey: 'WORK.PROJECTS.CONFERENCE.DESCRIPTION',
+      locationKey: 'WORK.LOCATIONS.CAIRO',
       year: '2026',
       image:
         'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1400&q=85',
-      imageAlt: 'Corporate conference with attendees and stage',
+      imageAltKey: 'WORK.PROJECTS.CONFERENCE.IMAGE_ALT',
       link: '#contact',
     },
     {
       id: 3,
       number: '02',
-      title: 'The Brand Experience',
+      titleKey: 'WORK.PROJECTS.BRAND.TITLE',
       category: 'Brand Activation',
-      description: 'An immersive brand experience built to connect people with a story.',
-      location: 'Giza, Egypt',
+      descriptionKey: 'WORK.PROJECTS.BRAND.DESCRIPTION',
+      locationKey: 'WORK.LOCATIONS.GIZA',
       year: '2025',
       image:
         'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1400&q=85',
-      imageAlt: 'Audience experiencing a live branded event',
+      imageAltKey: 'WORK.PROJECTS.BRAND.IMAGE_ALT',
       link: '#contact',
     },
     {
       id: 4,
       number: '03',
-      title: 'A Night To Remember',
+      titleKey: 'WORK.PROJECTS.NIGHT.TITLE',
       category: 'Special Events',
-      description:
-        'A carefully produced evening where atmosphere, entertainment, and details come together.',
-      location: 'Cairo, Egypt',
+      descriptionKey: 'WORK.PROJECTS.NIGHT.DESCRIPTION',
+      locationKey: 'WORK.LOCATIONS.CAIRO',
       year: '2025',
       image:
         'https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1400&q=85',
-      imageAlt: 'Live concert stage illuminated with dramatic lights',
+      imageAltKey: 'WORK.PROJECTS.NIGHT.IMAGE_ALT',
       link: '#contact',
     },
     {
       id: 1,
       number: '04',
-      title: 'The Graduation Experience',
+      titleKey: 'WORK.PROJECTS.GRADUATION.TITLE',
       category: 'Graduation',
-      description:
-        'A celebration designed to turn years of achievement into a moment worth remembering.',
-      location: 'Cairo, Egypt',
+      descriptionKey: 'WORK.PROJECTS.GRADUATION.DESCRIPTION',
+      locationKey: 'WORK.LOCATIONS.CAIRO',
       year: '2026',
       image:
         'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=2000&q=85',
-      imageAlt: 'Large live event with a spectacular stage and audience',
+      imageAltKey: 'WORK.PROJECTS.GRADUATION.IMAGE_ALT',
       featured: true,
       link: '#contact',
     },
     {
       id: 5,
       number: '05',
-      title: 'The Next Chapter',
+      titleKey: 'WORK.PROJECTS.NEXT_CHAPTER.TITLE',
       category: 'Graduation',
-      description:
-        'A milestone celebration with a stage, production, and atmosphere made for the occasion.',
-      location: 'Alexandria, Egypt',
+      descriptionKey: 'WORK.PROJECTS.NEXT_CHAPTER.DESCRIPTION',
+      locationKey: 'WORK.LOCATIONS.ALEXANDRIA',
       year: '2025',
       image:
         'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=1400&q=85',
-      imageAlt: 'Live event audience enjoying a performance',
+      imageAltKey: 'WORK.PROJECTS.NEXT_CHAPTER.IMAGE_ALT',
       link: '#contact',
     },
   ];

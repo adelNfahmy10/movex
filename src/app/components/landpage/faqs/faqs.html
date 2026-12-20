@@ -4,23 +4,24 @@
       <!-- LEFT CONTENT -->
       <div class="faqs-intro">
         <div class="faqs-eyebrow">
-          <span class="movex-eyebrow">GOOD TO KNOW</span>
-          <span class="faqs-index">05 / QUESTIONS & ANSWERS</span>
+          <span class="movex-eyebrow">{{ 'FAQ.INTRO.EYEBROW' | translate }}</span>
+          <span class="faqs-index">{{ 'FAQ.INTRO.INDEX' | translate }}</span>
         </div>
 
         <h2>
-          GOT<br />
-          <span>QUESTIONS?</span>
+          {{ 'FAQ.INTRO.TITLE_LINE_1' | translate }}<br />
+          <span>{{ 'FAQ.INTRO.TITLE_LINE_2' | translate }}</span>
         </h2>
 
         <p class="faqs-description">
-          Everything you need to know before bringing your next big idea to life.
+          {{ 'FAQ.INTRO.DESCRIPTION' | translate }}
         </p>
 
         <div class="faqs-contact">
-          <span>STILL HAVE QUESTIONS?</span>
+          <span>{{ 'FAQ.INTRO.CONTACT_LABEL' | translate }}</span>
+
           <a href="#contact">
-            LET'S TALK
+            {{ 'FAQ.INTRO.CONTACT_CTA' | translate }}
             <span>↗</span>
           </a>
         </div>
@@ -44,7 +45,7 @@
               </span>
 
               <span class="faq-question-text">
-                {{ faq.question }}
+                {{ faq.questionKey | translate }}
               </span>
 
               <span class="faq-icon" aria-hidden="true">
@@ -60,7 +61,7 @@
               [style.gridTemplateRows]="activeFaq === faq.id ? '1fr' : '0fr'"
             >
               <div class="faq-answer-inner">
-                <p>{{ faq.answer }}</p>
+                <p>{{ faq.answerKey | translate }}</p>
               </div>
             </div>
           </article>
@@ -70,14 +71,14 @@
 
     <!-- BOTTOM STATEMENT -->
     <div class="faqs-bottom">
-      <span>IDEA TO EXECUTION</span>
+      <span>{{ 'FAQ.BOTTOM.LABEL' | translate }}</span>
 
       <p>
-        THE RIGHT MOMENT
-        <span>STARTS WITH THE RIGHT TEAM.</span>
+        {{ 'FAQ.BOTTOM.TITLE_LINE_1' | translate }}
+        <span>{{ 'FAQ.BOTTOM.TITLE_LINE_2' | translate }}</span>
       </p>
 
-      <span>MOVEX PRODUCTIONS © 2026</span>
+      <span>{{ 'FAQ.BOTTOM.COPYRIGHT' | translate }}</span>
     </div>
   </div>
 </section>

@@ -1,7 +1,9 @@
-import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+
 import {
   AfterViewInit,
   Component,
+  DestroyRef,
   ElementRef,
   NgZone,
   OnDestroy,
@@ -10,6 +12,8 @@ import {
   inject,
 } from '@angular/core';
 
+import { TranslatePipe } from '@ngx-translate/core';
+
 import type * as ThreeTypes from 'three';
 
 type ThreeRuntime = typeof import('three');
@@ -17,6 +21,7 @@ type ThreeRuntime = typeof import('three');
 @Component({
   selector: 'app-hero',
   standalone: true,
+  imports: [TranslatePipe],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
 })
@@ -26,6 +31,7 @@ export class Hero implements AfterViewInit, OnDestroy {
 
   private readonly platformId = inject(PLATFORM_ID);
   private readonly isBrowser = isPlatformBrowser(this.platformId);
+  private readonly document = inject(DOCUMENT);
 
   private readonly zone = inject(NgZone);
 
@@ -46,6 +52,14 @@ export class Hero implements AfterViewInit, OnDestroy {
   private reducedMotion = false;
   private destroyed = false;
 
+  private updateSculptureDirection(): void {
+    if (!this.sculpture) return;
+
+    const isRTL = this.document.documentElement.dir === 'rtl';
+
+    this.sculpture.position.x = isRTL ? -1.65 : 1.65;
+  }
+
   ngAfterViewInit(): void {
     if (!this.isBrowser) return;
     if (!isPlatformBrowser(this.platformId)) return;
@@ -55,6 +69,8 @@ export class Hero implements AfterViewInit, OnDestroy {
     this.zone.runOutsideAngular(() => {
       void this.initialize();
     });
+
+    this.observeDirectionChanges();
   }
 
   private async initialize(): Promise<void> {
@@ -184,9 +200,21 @@ export class Hero implements AfterViewInit, OnDestroy {
     this.sculpture.add(innerCore);
 
     this.sculpture.position.set(1.65, -0.05, 0);
+    this.updateSculptureDirection();
     this.sculpture.scale.setScalar(0.92);
 
     this.scene.add(this.sculpture);
+  }
+  private directionObserver?: MutationObserver;
+  private observeDirectionChanges(): void {
+    this.directionObserver = new MutationObserver(() => {
+      this.updateSculptureDirection();
+    });
+
+    this.directionObserver.observe(this.document.documentElement, {
+      attributes: true,
+      attributeFilter: ['dir'],
+    });
   }
 
   private createParticles(THREE: ThreeRuntime): void {
@@ -412,6 +440,9 @@ export class Hero implements AfterViewInit, OnDestroy {
 
     this.gsapContext?.revert();
     this.gsapContext = undefined;
+
+    this.directionObserver?.disconnect();
+    this.directionObserver = undefined;
 
     // Dispose Three.js resources
     if (this.scene) {

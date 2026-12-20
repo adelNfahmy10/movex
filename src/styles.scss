@@ -1,3 +1,5 @@
+@use './styles/rtl';
+
 /* =========================================
    MOVEX PRODUCTIONS — GLOBAL DESIGN SYSTEM
 ========================================= */
@@ -49,7 +51,9 @@
   --movex-purple-glow: rgba(57, 0, 103, 0.32);
 
   /* Typography */
-  --font-primary: 'Argentum Sans', sans-serif;
+  --font-english: 'Argentum Sans', sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', sans-serif;
+  --font-primary: var(--font-english);
 
   /* Layout */
   --page-width: 1440px;
@@ -75,6 +79,18 @@ html {
   scroll-padding-top: 0;
 }
 
+/* =========================================
+   GLOBAL TYPOGRAPHY
+========================================= */
+
+html[lang='en'] {
+  --font-primary: var(--font-english);
+}
+
+html[lang='ar'] {
+  --font-primary: var(--font-arabic);
+}
+
 body {
   min-width: 320px;
   font-family: var(--font-primary);
@@ -92,6 +108,13 @@ input,
 textarea,
 select {
   font-family: var(--font-primary);
+}
+
+button,
+input,
+textarea,
+select {
+  font-size: inherit;
 }
 
 button,
@@ -270,7 +293,7 @@ video {
   border-radius: 25px;
   background: #fff;
   box-shadow: 0 25px 90px rgba(36, 0, 70, 0.25);
-  font-family: 'Argentum Sans', sans-serif;
+  font-family: var(--font-primary);
 
   /* Decorative shapes */
   &::before {

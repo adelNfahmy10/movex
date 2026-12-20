@@ -2,16 +2,16 @@
   <!-- INTRO -->
   <div class="about-intro">
     <div class="about-intro-top">
-      <span class="about-eyebrow"> WHO WE ARE </span>
-
-      <span class="about-index">02 / THE MOVEX STORY</span>
+      <span class="about-eyebrow">{{ 'ABOUT.INTRO.EYEBROW' | translate }}</span>
+      <span class="about-index">{{ 'ABOUT.INTRO.INDEX' | translate }}</span>
     </div>
 
     <h2 class="about-heading">
-      <span class="about-heading-line">WE MAKE</span>
+      <span class="about-heading-line">{{ 'ABOUT.INTRO.TITLE_LINE_1' | translate }}</span>
 
       <span class="about-heading-line about-heading-second">
-        IT <span class="heading-accent">MATTER.</span>
+        {{ 'ABOUT.INTRO.TITLE_LINE_2_PREFIX' | translate }}
+        <span class="heading-accent">{{ 'ABOUT.INTRO.TITLE_ACCENT' | translate }}</span>
       </span>
     </h2>
 
@@ -19,38 +19,31 @@
       <span class="intro-cross">✳</span>
 
       <p>
-        An agency built to make
-        <span>moments unforgettable.</span>
+        {{ 'ABOUT.INTRO.DESCRIPTION_PREFIX' | translate }}
+        <span>{{ 'ABOUT.INTRO.DESCRIPTION_HIGHLIGHT' | translate }}</span>
       </p>
 
-      <span class="intro-year">EST. 2018</span>
+      <span class="intro-year">{{ 'ABOUT.INTRO.YEAR' | translate }}</span>
     </div>
   </div>
 
   <!-- OUR STORY -->
   <div class="about-story">
     <div class="about-story-copy">
-      <span class="about-eyebrow">01 — OUR STORY</span>
+      <span class="about-eyebrow">{{ 'ABOUT.STORY.EYEBROW' | translate }}</span>
 
       <h3>
-        More than events.
-        <span>Experiences that stay.</span>
+        {{ 'ABOUT.STORY.TITLE_LINE_1' | translate }}
+        <span>{{ 'ABOUT.STORY.TITLE_LINE_2' | translate }}</span>
       </h3>
 
-      <p>
-        Founded in 2018, MOVEX Productions is an Egyptian full-service event agency. We take events
-        from the first spark of an idea all the way through to flawless execution on the day.
-      </p>
+      <p>{{ 'ABOUT.STORY.PARAGRAPH_1' | translate }}</p>
 
-      <p>
-        From graduation ceremonies that families remember for life to corporate conferences, product
-        launches and brand activations, we handle concept, design, logistics and production under
-        one roof.
-      </p>
+      <p>{{ 'ABOUT.STORY.PARAGRAPH_2' | translate }}</p>
 
       <div class="about-story-signature">
         <span class="signature-line"></span>
-        <span>ONE TEAM. EVERY DETAIL. ONE EXPERIENCE.</span>
+        <span>{{ 'ABOUT.STORY.SIGNATURE' | translate }}</span>
       </div>
     </div>
 
@@ -60,71 +53,77 @@
         <div class="visual-gradient"></div>
 
         <div class="visual-top-label">
-          <span>MOVEX PRODUCTIONS</span>
-          <span>CAIRO, EGYPT</span>
+          <span>{{ 'ABOUT.VISUAL.BRAND' | translate }}</span>
+          <span>{{ 'ABOUT.VISUAL.LOCATION' | translate }}</span>
         </div>
 
         <div class="visual-center">
           <span class="visual-symbol">
-            <img loading="lazy" class="movex-logo" src="assets/logos/logo-movex.png" alt="Movex" />
+            <img
+              loading="lazy"
+              class="movex-logo"
+              src="assets/logos/logo-movex.png"
+              [alt]="'ABOUT.VISUAL.LOGO_ALT' | translate"
+            />
           </span>
-          <span class="visual-caption">MADE TO BE REMEMBERED</span>
+
+          <span class="visual-caption">{{ 'ABOUT.VISUAL.CAPTION' | translate }}</span>
         </div>
 
         <div class="visual-bottom-label">
-          <span>IDEA</span>
+          <span>{{ 'ABOUT.VISUAL.STEP_1' | translate }}</span>
           <span class="visual-separator"></span>
-          <span>DESIGN</span>
+          <span>{{ 'ABOUT.VISUAL.STEP_2' | translate }}</span>
           <span class="visual-separator"></span>
-          <span>EXECUTION</span>
+          <span>{{ 'ABOUT.VISUAL.STEP_3' | translate }}</span>
         </div>
       </div>
 
       <div class="about-visual-orbit"></div>
 
-      <span class="visual-side-note">CREATING SINCE 2018</span>
+      <span class="visual-side-note">{{ 'ABOUT.VISUAL.SIDE_NOTE' | translate }}</span>
     </div>
   </div>
 
   <!-- VISION & MISSION -->
   <div class="about-purpose">
     <div class="purpose-heading">
-      <span class="about-eyebrow">02 — WHAT WE BELIEVE</span>
+      <span class="about-eyebrow">{{ 'ABOUT.PURPOSE.EYEBROW' | translate }}</span>
 
       <p>
-        Every great experience starts with
-        <span>a clear purpose.</span>
+        {{ 'ABOUT.PURPOSE.INTRO_PREFIX' | translate }}
+        <span>{{ 'ABOUT.PURPOSE.INTRO_HIGHLIGHT' | translate }}</span>
       </p>
     </div>
 
     <article class="about-purpose-item vision-item">
       <div class="purpose-meta">
-        <span>OUR VISION</span>
+        <span>{{ 'ABOUT.PURPOSE.VISION.LABEL' | translate }}</span>
         <span>01</span>
       </div>
 
-      <h3>See beyond<br />the moment.</h3>
+      <h3>
+        {{ 'ABOUT.PURPOSE.VISION.TITLE_LINE_1' | translate }}<br />
+        <span>{{ 'ABOUT.PURPOSE.VISION.TITLE_LINE_2' | translate }}</span>
+      </h3>
 
-      <p>
-        To be the region's most trusted name in event production — where every detail is intentional
-        and every moment lands.
-      </p>
+      <p>{{ 'ABOUT.PURPOSE.VISION.DESCRIPTION' | translate }}</p>
 
       <span class="purpose-mark">V.</span>
     </article>
 
     <article class="about-purpose-item mission-item">
       <div class="purpose-meta">
-        <span>OUR MISSION</span>
+        <span>{{ 'ABOUT.PURPOSE.MISSION.LABEL' | translate }}</span>
         <span>02</span>
       </div>
 
-      <h3>Ideas into<br /><span>experiences.</span></h3>
+      <h3>
+        {{ 'ABOUT.PURPOSE.MISSION.TITLE_LINE_1' | translate }}<br />
+        <span>{{ 'ABOUT.PURPOSE.MISSION.TITLE_LINE_2' | translate }}</span>
+      </h3>
 
-      <p>
-        To turn ideas into living experiences through creativity, precision and relentless
-        execution.
-      </p>
+      <p>{{ 'ABOUT.PURPOSE.MISSION.DESCRIPTION' | translate }}</p>
 
       <span class="purpose-mark">M.</span>
     </article>
@@ -133,14 +132,14 @@
   <!-- WHAT DRIVES US -->
   <div class="about-values">
     <div class="values-heading">
-      <span class="about-eyebrow">03 — WHAT DRIVES US</span>
+      <span class="about-eyebrow">{{ 'ABOUT.VALUES.EYEBROW' | translate }}</span>
 
       <h3>
-        THE WAY<br />
-        <span>WE THINK.</span>
+        {{ 'ABOUT.VALUES.TITLE_LINE_1' | translate }}<br />
+        <span>{{ 'ABOUT.VALUES.TITLE_LINE_2' | translate }}</span>
       </h3>
 
-      <p>The principles behind every decision, every detail, and every experience we create.</p>
+      <p>{{ 'ABOUT.VALUES.DESCRIPTION' | translate }}</p>
     </div>
 
     <div class="values-list">
@@ -148,11 +147,12 @@
         <span class="value-number">01</span>
 
         <div class="value-content">
-          <h4>Creativity <span>without limits.</span></h4>
-          <p>
-            We challenge the ordinary, explore new possibilities, and turn bold ideas into
-            meaningful experiences.
-          </p>
+          <h4>
+            {{ 'ABOUT.VALUES.ITEMS.CREATIVITY.TITLE' | translate }}
+            <span>{{ 'ABOUT.VALUES.ITEMS.CREATIVITY.HIGHLIGHT' | translate }}</span>
+          </h4>
+
+          <p>{{ 'ABOUT.VALUES.ITEMS.CREATIVITY.DESCRIPTION' | translate }}</p>
         </div>
 
         <span class="value-arrow">↗</span>
@@ -162,11 +162,12 @@
         <span class="value-number">02</span>
 
         <div class="value-content">
-          <h4>Precision <span>in every detail.</span></h4>
-          <p>
-            Great events are built on details. We plan carefully, coordinate intelligently, and
-            execute with purpose.
-          </p>
+          <h4>
+            {{ 'ABOUT.VALUES.ITEMS.PRECISION.TITLE' | translate }}
+            <span>{{ 'ABOUT.VALUES.ITEMS.PRECISION.HIGHLIGHT' | translate }}</span>
+          </h4>
+
+          <p>{{ 'ABOUT.VALUES.ITEMS.PRECISION.DESCRIPTION' | translate }}</p>
         </div>
 
         <span class="value-arrow">↗</span>
@@ -176,8 +177,12 @@
         <span class="value-number">03</span>
 
         <div class="value-content">
-          <h4>Built on <span>reliability.</span></h4>
-          <p>We take ownership of every commitment, every timeline, and every responsibility.</p>
+          <h4>
+            {{ 'ABOUT.VALUES.ITEMS.RELIABILITY.TITLE' | translate }}
+            <span>{{ 'ABOUT.VALUES.ITEMS.RELIABILITY.HIGHLIGHT' | translate }}</span>
+          </h4>
+
+          <p>{{ 'ABOUT.VALUES.ITEMS.RELIABILITY.DESCRIPTION' | translate }}</p>
         </div>
 
         <span class="value-arrow">↗</span>
@@ -187,11 +192,12 @@
         <span class="value-number">04</span>
 
         <div class="value-content">
-          <h4>People <span>at the center.</span></h4>
-          <p>
-            Behind every event is a story, a purpose, and an audience. We create experiences that
-            bring people together.
-          </p>
+          <h4>
+            {{ 'ABOUT.VALUES.ITEMS.PEOPLE.TITLE' | translate }}
+            <span>{{ 'ABOUT.VALUES.ITEMS.PEOPLE.HIGHLIGHT' | translate }}</span>
+          </h4>
+
+          <p>{{ 'ABOUT.VALUES.ITEMS.PEOPLE.DESCRIPTION' | translate }}</p>
         </div>
 
         <span class="value-arrow">↗</span>
@@ -202,14 +208,14 @@
   <!-- OUR APPROACH -->
   <div class="about-approach">
     <div class="approach-heading">
-      <span class="about-eyebrow">04 — OUR APPROACH</span>
+      <span class="about-eyebrow">{{ 'ABOUT.APPROACH.EYEBROW' | translate }}</span>
 
       <h3>
-        FROM IDEA<br />
-        <span>TO REALITY.</span>
+        {{ 'ABOUT.APPROACH.TITLE_LINE_1' | translate }}<br />
+        <span>{{ 'ABOUT.APPROACH.TITLE_LINE_2' | translate }}</span>
       </h3>
 
-      <p>A complete process. One dedicated team. Every stage handled with intention.</p>
+      <p>{{ 'ABOUT.APPROACH.DESCRIPTION' | translate }}</p>
     </div>
 
     <div class="approach-timeline">
@@ -221,9 +227,11 @@
         <span class="approach-number">01</span>
 
         <div class="approach-item-content">
-          <span class="approach-label">THE BEGINNING</span>
-          <h4>Discover.</h4>
-          <p>We listen, understand the vision, and define what success should look like.</p>
+          <span class="approach-label">{{
+            'ABOUT.APPROACH.STEPS.DISCOVER.LABEL' | translate
+          }}</span>
+          <h4>{{ 'ABOUT.APPROACH.STEPS.DISCOVER.TITLE' | translate }}</h4>
+          <p>{{ 'ABOUT.APPROACH.STEPS.DISCOVER.DESCRIPTION' | translate }}</p>
         </div>
       </article>
 
@@ -231,11 +239,9 @@
         <span class="approach-number">02</span>
 
         <div class="approach-item-content">
-          <span class="approach-label">THE CONCEPT</span>
-          <h4>Imagine.</h4>
-          <p>
-            We develop the concept, creative direction, and experience that bring the idea to life.
-          </p>
+          <span class="approach-label">{{ 'ABOUT.APPROACH.STEPS.IMAGINE.LABEL' | translate }}</span>
+          <h4>{{ 'ABOUT.APPROACH.STEPS.IMAGINE.TITLE' | translate }}</h4>
+          <p>{{ 'ABOUT.APPROACH.STEPS.IMAGINE.DESCRIPTION' | translate }}</p>
         </div>
       </article>
 
@@ -243,12 +249,9 @@
         <span class="approach-number">03</span>
 
         <div class="approach-item-content">
-          <span class="approach-label">THE STRATEGY</span>
-          <h4>Plan.</h4>
-          <p>
-            We coordinate every element, from logistics and production to timing and technical
-            requirements.
-          </p>
+          <span class="approach-label">{{ 'ABOUT.APPROACH.STEPS.PLAN.LABEL' | translate }}</span>
+          <h4>{{ 'ABOUT.APPROACH.STEPS.PLAN.TITLE' | translate }}</h4>
+          <p>{{ 'ABOUT.APPROACH.STEPS.PLAN.DESCRIPTION' | translate }}</p>
         </div>
       </article>
 
@@ -256,12 +259,9 @@
         <span class="approach-number">04</span>
 
         <div class="approach-item-content">
-          <span class="approach-label">THE EXECUTION</span>
-          <h4>Produce.</h4>
-          <p>
-            We bring everything together on the ground, managing every detail to deliver a seamless
-            experience.
-          </p>
+          <span class="approach-label">{{ 'ABOUT.APPROACH.STEPS.PRODUCE.LABEL' | translate }}</span>
+          <h4>{{ 'ABOUT.APPROACH.STEPS.PRODUCE.TITLE' | translate }}</h4>
+          <p>{{ 'ABOUT.APPROACH.STEPS.PRODUCE.DESCRIPTION' | translate }}</p>
         </div>
       </article>
 
@@ -269,9 +269,9 @@
         <span class="approach-number">05</span>
 
         <div class="approach-item-content">
-          <span class="approach-label">THE RESULT</span>
-          <h4>Deliver.</h4>
-          <p>The doors open, the lights come on, and the moment becomes a memory.</p>
+          <span class="approach-label">{{ 'ABOUT.APPROACH.STEPS.DELIVER.LABEL' | translate }}</span>
+          <h4>{{ 'ABOUT.APPROACH.STEPS.DELIVER.TITLE' | translate }}</h4>
+          <p>{{ 'ABOUT.APPROACH.STEPS.DELIVER.DESCRIPTION' | translate }}</p>
         </div>
       </article>
     </div>
@@ -282,19 +282,19 @@
     <div class="promise-decoration" aria-hidden="true">M</div>
 
     <div class="about-promise-content">
-      <span class="about-eyebrow">05 — THE MOVEX PROMISE</span>
+      <span class="about-eyebrow">{{ 'ABOUT.PROMISE.EYEBROW' | translate }}</span>
 
       <h3>
-        WE DON'T JUST<br />
-        <span>CREATE EVENTS.</span>
+        {{ 'ABOUT.PROMISE.TITLE_LINE_1' | translate }}<br />
+        <span>{{ 'ABOUT.PROMISE.TITLE_LINE_2' | translate }}</span>
       </h3>
 
-      <p>We create the moments people remember long after the lights go down.</p>
+      <p>{{ 'ABOUT.PROMISE.DESCRIPTION' | translate }}</p>
 
       <div class="promise-signature">
-        <span>WE CREATE THE MOMENT.</span>
+        <span>{{ 'ABOUT.PROMISE.SIGNATURE_LINE_1' | translate }}</span>
         <span class="promise-arrow">↗</span>
-        <span>FROM IDEA TO EXECUTION.</span>
+        <span>{{ 'ABOUT.PROMISE.SIGNATURE_LINE_2' | translate }}</span>
       </div>
     </div>
   </div>

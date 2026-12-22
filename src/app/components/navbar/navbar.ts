@@ -28,9 +28,9 @@ export class Navbar {
 
   readonly links: NavLink[] = [
     { key: 'NAV.HOME', target: 'home' },
-    { key: 'NAV.ABOUT', target: 'about-us' },
-    { key: 'NAV.SERVICES', target: 'services' },
+    { key: 'NAV.FEATURES', target: 'features' },
     { key: 'NAV.OUR_WORK', target: 'our-work' },
+    { key: 'NAV.ABOUT', target: 'about-us' },
     { key: 'NAV.FAQS', target: 'faqs' },
   ];
 

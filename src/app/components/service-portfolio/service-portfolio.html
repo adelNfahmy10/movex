@@ -1,0 +1,251 @@
+<div class="svc">
+  <!-- THREE.JS BACKGROUND -->
+  <canvas #bg class="bg" aria-hidden="true"></canvas>
+
+  <!-- AMBIENT LIGHT -->
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <!-- SIDE NAVIGATION -->
+  <nav class="rail d-none d-md-flex" aria-label="Services navigation">
+    <!-- BACK TO HOME -->
+    <a class="rail-home" routerLink="/" aria-label="Back to home" title="Back to home">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+    </a>
+
+    <span class="rail-label">EXPLORE</span>
+
+    @for (s of services; track s.key; let i = $index) {
+      <button
+        type="button"
+        [class.on]="active() === i"
+        [attr.aria-label]="s.title"
+        [title]="s.title"
+        (click)="go('service-' + s.key)"
+      >
+        {{ s.key }}
+      </button>
+    }
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero container">
+    <div class="hero-content">
+      <!-- BREADCRUMB -->
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a routerLink="/" class="breadcrumb-home">
+          <i class="fa-solid fa-house" aria-hidden="true"></i>
+          <span>HOME</span>
+        </a>
+
+        <i class="fa-solid fa-chevron-right breadcrumb-separator" aria-hidden="true"></i>
+
+        <span class="breadcrumb-current" aria-current="page"> SERVICES </span>
+
+        <span class="breadcrumb-brand">/ MOVEX PRODUCTION</span>
+      </nav>
+
+      <h1>
+        We bring
+        <span class="outline-text">events</span>
+        to <span class="accent-text">life.</span>
+      </h1>
+
+      <div class="hero-bottom">
+        <p class="hero-description">
+          From the first creative concept to the final cue, we bring every technical detail together
+          to create unforgettable event experiences.
+        </p>
+
+        <div class="hero-action">
+          <button type="button" class="cta" (click)="go('service-A')">
+            <span>EXPLORE OUR SERVICES</span>
+            <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+          </button>
+
+          <span class="service-count">
+            08
+            <span>CORE SERVICES</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-index" aria-hidden="true">
+      <span>01</span>
+      <span class="index-line"></span>
+      <span>08</span>
+    </div>
+
+    <div class="hero-bottom-label">
+      <span>CREATIVE THINKING. TECHNICAL PRECISION.</span>
+
+      <span>
+        SCROLL TO EXPLORE
+        <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+      </span>
+    </div>
+  </header>
+
+  <!-- SERVICES INTRO -->
+  <section class="services-intro container">
+    <div class="section-kicker">
+      <span>01 — 08</span>
+      <span>OUR EXPERTISE</span>
+    </div>
+
+    <div class="intro-content">
+      <h2>
+        Everything your event needs.
+        <span>One team. One vision.</span>
+      </h2>
+
+      <p>
+        Eight integrated capabilities. One production partner. Every element planned, designed and
+        delivered to work together seamlessly.
+      </p>
+    </div>
+  </section>
+
+  <!-- SERVICES FLOW -->
+  @for (s of services; track s.key; let i = $index; let odd = $odd; let last = $last) {
+    <section class="stage container" [id]="'service-' + s.key">
+      <div class="service-shell" [class.reverse]="odd">
+        <!-- SERVICE INFORMATION -->
+        <div class="service-info">
+          <div class="service-meta">
+            <span class="service-number">
+              {{ (i + 1).toString().padStart(2, '0') }}
+            </span>
+
+            <span class="meta-divider"></span>
+
+            <span class="service-category">MOVEX CAPABILITIES</span>
+          </div>
+
+          <div class="service-heading">
+            <span class="letter">{{ s.key }}</span>
+
+            <h2>
+              <span class="service-icon">
+                <i class="fa-solid {{ s.icon }}" aria-hidden="true"></i>
+              </span>
+
+              <span>{{ s.title }}</span>
+            </h2>
+          </div>
+
+          <p class="lead">{{ s.lead }}</p>
+
+          <p class="note">{{ s.note }}</p>
+
+          <div class="service-bottom">
+            <span>DESIGNED TO PERFORM</span>
+            <span>{{ (i + 1).toString().padStart(2, '0') }} / 08</span>
+          </div>
+        </div>
+
+        <!-- SERVICE DETAILS -->
+        <div class="service-details">
+          <div class="details-header">
+            <span>WHAT WE DELIVER</span>
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </div>
+
+          <ul class="service-list">
+            @for (item of s.items; track item; let j = $index) {
+              <li class="item">
+                <span class="item-index">
+                  {{ (j + 1).toString().padStart(2, '0') }}
+                </span>
+
+                <span class="item-name">{{ item }}</span>
+
+                <i class="fa-solid fa-arrow-right item-arrow" aria-hidden="true"></i>
+              </li>
+            }
+          </ul>
+
+          <div class="details-footer">
+            <span>PRECISION IN EVERY DETAIL.</span>
+            <span class="details-symbol">✳</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONNECTED HANDOFF TO NEXT SERVICE -->
+    @if (!last) {
+      <div class="handoff container" [class.flip]="odd" aria-hidden="true">
+        <svg viewBox="0 0 1000 180" preserveAspectRatio="none" focusable="false">
+          <!-- Dotted guide -->
+          <path class="track" d="M850 0 C850 75 150 105 150 180" />
+
+          <!-- Animated connection -->
+          <path class="line" d="M850 0 C850 75 150 105 150 180" />
+
+          <!-- Moving arrow -->
+          <path class="arrow" d="M-12 -9 L10 0 L-12 9 Z" />
+        </svg>
+
+        <span class="handoff-dot"></span>
+      </div>
+    }
+  }
+
+  <!-- CONTACT -->
+  <footer class="contact container">
+    <div class="contact-topline">
+      <span>THE NEXT CHAPTER STARTS HERE</span>
+      <span>LET'S MAKE IT HAPPEN.</span>
+    </div>
+
+    <div class="contact-content">
+      <span class="contact-kicker">HAVE AN EVENT IN MIND?</span>
+
+      <h2>
+        Let's create
+        <span>something extraordinary.</span>
+      </h2>
+
+      <p>
+        Tell us what you're imagining. We'll bring the people, technology and creativity to make it
+        happen.
+      </p>
+
+      <a class="contact-main-cta" href="mailto:info@movexproduction.com">
+        <span>START A PROJECT</span>
+        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+      </a>
+    </div>
+
+    <div class="contact-footer">
+      <div class="contact-brand">
+        <span class="brand-mark">M.</span>
+        <span>MOVEX PRODUCTION</span>
+      </div>
+
+      <div class="contact-links">
+        <a href="tel:+201145278000">
+          <i class="fa-solid fa-phone" aria-hidden="true"></i>
+          <span>+20 1145278000</span>
+        </a>
+
+        <a href="mailto:info@movexproduction.com">
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          <span>info&#64;movexproduction.com</span>
+        </a>
+
+        <a href="https://movexproduction.com" target="_blank" rel="noopener">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          <span>movexproduction.com</span>
+        </a>
+      </div>
+
+      <div class="contact-social">
+        <span>© MOVEX 2026</span>
+        <span>&#64;movexproductions</span>
+      </div>
+    </div>
+  </footer>
+</div>

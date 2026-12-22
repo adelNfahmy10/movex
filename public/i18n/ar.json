@@ -2,10 +2,11 @@
   "NAV": {
     "HOME": "الرئيسية",
     "ABOUT": "من نحن",
-    "SERVICES": "خدماتنا",
+    "FEATURES": "المميزات",
     "OUR_WORK": "أعمالنا",
     "FAQS": "الأسئلة الشائعة",
     "CONTACT": "تواصل معنا",
+    "SERVICES": "خدماتنا",
     "LETS_TALK": "لنتحدث"
   },
   "COMMON": {

@@ -16,6 +16,10 @@
         </button>
       }
 
+      <button type="button" class="nav-link" routerLink="/services">
+        {{ 'NAV.SERVICES' | translate }}
+      </button>
+
       <button type="button" class="nav-link" routerLink="/contact-us">
         {{ 'NAV.CONTACT' | translate }}
       </button>
@@ -70,6 +74,12 @@
       <button type="button" class="mobile-link" routerLink="/contact-us" (click)="closeMenu()">
         <span class="mobile-link-index">06</span>
         <span>{{ 'NAV.CONTACT' | translate }}</span>
+        <span class="mobile-link-arrow">↗</span>
+      </button>
+
+      <button type="button" class="mobile-link" routerLink="/services" (click)="closeMenu()">
+        <span class="mobile-link-index">07</span>
+        <span>{{ 'NAV.SERVICES' | translate }}</span>
         <span class="mobile-link-arrow">↗</span>
       </button>
 
